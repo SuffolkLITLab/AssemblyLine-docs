@@ -30,8 +30,8 @@ the assistant how to respond.
 
 Use text-based PDFs. If a PDF contains scanned page images, run text recognition
 (OCR) outside Studio and check the extracted text before uploading. Remove password
-protection and repair unreadable files before retrying. Uploaded files are static
-snapshots—Studio does not watch the original file or website for updates.
+protection and repair unreadable files before retrying. Studio keeps the copy you upload. If the original file or website changes,
+upload a replacement to update the assistant’s sources.
 
 Keep unrelated subjects in separate collections. Each collection belongs only to
 its own AskLit; reusing the same collection name in another AskLit keeps their
@@ -114,7 +114,7 @@ received, and prompt rules cannot keep that text secret.
 ## Add conversation starters
 
 Expand **Conversation starters** and enter one suggested question per line, up
-to ten. Use realistic questions that the assistant can handle well. Participants can click a starter to send it as their first question. Save and publish to update the participant experience.
+to ten. Use realistic questions that the assistant can handle well. Participants can click a starter to send it as their first question. Save and publish to show the new starters to participants.
 
 ## Offer several topics or prompt profiles
 

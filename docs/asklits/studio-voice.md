@@ -15,8 +15,7 @@ at any time.
 
 ## Choose a voice mode
 
-Open **Settings → Voice for participants** and check **Enable voice**. The table below explains
-how each mode works and what you need to use it:
+Open **Settings → Voice for participants** and check **Enable voice**.
 
 | Mode | How a turn works | Setup |
 | --- | --- | --- |
@@ -75,9 +74,8 @@ administrators manage shared keys under **Organization voice provider keys** in
 workspace settings. These keys apply only to supported voice models and do not add
 models to the text-model selector.
 
-Choose a provider, enter the required fields, and save. Studio shows which
-providers have saved keys while hiding the secret itself after saving, so keep
-your own secure copy. Removing or replacing a key can interrupt assistants that
+Choose a provider, enter the required fields, and save. Studio lists the providers
+you have saved keys for, but hides the keys themselves. Keep your own secure copy. Removing or replacing a key can interrupt assistants that
 rely on it. If you choose Creator's personal credentials, participant voice calls use that
 creator's provider account. Check who will pay before sharing the AskLit or
 transferring ownership.
@@ -110,8 +108,8 @@ send arrow. The transcript remains visible above it.
 | Read reply | Plays a reply aloud when voice chat is off |
 
 Any unfinished text stays in the text box during voice chat and returns when you
-switch back. Both browser and paid voice modes send spoken turns directly into
-the conversation, with no editable dictation mode.
+switch back. In every voice mode, spoken turns send automatically; you cannot edit
+them before they send.
 
 Wait for Listening before starting your next turn. Interruption and overlap
 handling vary by voice model, so test them before designing an exercise that
@@ -138,7 +136,7 @@ follow-up. Test with the expected browser, microphone, language, and speakers or
 headphones. Speech recognition can mishear names and numbers; let participants
 correct the conversation by speaking again or switching to text.
 
-If a paid provider becomes unavailable, Studio may offer or fall back to browser
-voice where supported—check the status or error message. For permission failures,
+If a paid provider becomes unavailable, Studio may offer browser voice or switch
+to it automatically where supported. Check the status or error message. For permission failures,
 missing voices, billing errors, or a stalled session, use the
 [voice troubleshooting table](studio-troubleshooting.md#voice).
