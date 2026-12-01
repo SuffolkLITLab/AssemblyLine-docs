@@ -72,14 +72,19 @@ identical file content as a duplicate. Removing a file updates only the draft;
 earlier published versions keep their snapshots, and passages already shown in
 past conversations remain visible there.
 
-To rename a collection, enter its current name in **Knowledge bases**, choose
-**Rename knowledge base**, and enter the new name. Studio updates connected
-profiles. The destination collection must be empty. Test and republish
-the changed draft.
+To rename a collection:
 
-If a row shows **Failed — remove and upload again**, inspect **Activity**, repair
-the file, remove the failed entry, and upload it again. Selected sources that are
-still preparing or failed can block preview, evaluation, and publishing.
+1. Enter its current name in **Knowledge bases**.
+2. Choose **Rename knowledge base** and enter the new name. The destination collection must be empty. Studio updates connected profiles.
+3. Test and republish the changed draft.
+
+If a row shows **Failed — remove and upload again**:
+
+1. Inspect **Activity** for the error.
+2. Repair the file.
+3. Remove the failed entry and upload the file again.
+
+Selected sources that are still preparing or failed can block preview, evaluation, and publishing.
 
 ## Write instructions
 
@@ -147,6 +152,10 @@ irrelevant excerpts crowd the answer. Test the same questions after changing it.
 when you want comparable results.
 
 Citations list the passages Studio retrieved, though the model can still misstate
-or go beyond them. If answers ignore your source, check the selected profile,
-collection name, file filter, **Ready** status, and original document before
-changing models.
+or go beyond them. If answers ignore your source, check these before changing models:
+
+- Selected profile
+- Collection name
+- File filter
+- **Ready** status
+- Original document

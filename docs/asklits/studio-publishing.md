@@ -116,14 +116,27 @@ operator. Rolling back cannot erase past conversations, saved copies, or backups
 
 ### Download a reusable workspace
 
-Choose **Settings → Export → Download workspace**. The YAML file includes
-prompt profiles, source filenames, evaluation questions and rubrics, and supported
-display and retrieval settings.
+Choose **Settings → Export → Download workspace**. The YAML file includes:
 
-Keep your original source files alongside it: the export omits uploaded file
-contents, accounts, participant conversations, instructor notes, and provider
-credentials. It also does not fully preserve hosted access controls,
-publication history, voice setup, or upload settings.
+- Prompt profiles
+- Source filenames
+- Evaluation questions and rubrics
+- Supported display and retrieval settings
+
+Keep your original source files alongside it. The export omits:
+
+- Uploaded file contents
+- Accounts
+- Participant conversations
+- Instructor notes
+- Provider credentials
+
+It also does not fully preserve:
+
+- Hosted access controls
+- Publication history
+- Voice setup
+- Upload settings
 
 ### Create a copy in another workspace
 

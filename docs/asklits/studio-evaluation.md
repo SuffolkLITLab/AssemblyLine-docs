@@ -20,10 +20,15 @@ question, follow up, and inspect the answer and sources. Use **New conversation*
 to test without earlier messages influencing the answer. Changing profiles
 also resets the preview conversation.
 
-Test how participants will actually use the assistant: try short and long questions,
-follow-ups, requests outside the assistant's scope, file uploads, and voice
-if enabled. Preview tests your draft; test the published link in a fresh session
-before sharing.
+Test how participants will use the assistant. Try:
+
+- Short and long questions
+- Follow-up questions
+- Requests outside the assistant's scope
+- File uploads, if enabled
+- Voice, if enabled
+
+Preview tests your draft. Test the published link in a fresh session before sharing.
 
 ## Write test questions
 
@@ -103,14 +108,14 @@ information the sources do not provide.
 
 ## Run one configuration
 
-Under **Run settings**, choose **Single run**, one prompt, one knowledge-base
-choice, and one model. Each knowledge-base option comes from a prompt profile's
-source collection and file filter, letting you test one prompt against another
-profile's sources.
+1. Under **Run settings**, choose **Single run**.
+2. Select one prompt, one knowledge-base choice, and one model.
+3. Set the evaluation passage limit and judge model as needed.
+4. Read the call count, then select **Run evaluation**. Studio saves the draft and queues the job.
+5. Watch **Activity** for Waiting, In progress, Complete, or Failed.
 
-Set the evaluation passage limit and judge model as needed. Read the call count,
-then select **Run evaluation**. Studio saves the draft and queues the job. Watch
-**Activity** for Waiting, In progress, Complete, or Failed.
+Each knowledge-base option comes from a prompt profile's source collection and
+file filter, letting you test one prompt against another profile's sources.
 
 ## Compare prompts, sources, and models
 

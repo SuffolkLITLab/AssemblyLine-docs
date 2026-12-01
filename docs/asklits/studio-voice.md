@@ -130,11 +130,19 @@ the regenerated greeting.
 
 ## Check voice before sharing
 
-Test microphone permission, the opening, a complete reply, the return to
-Listening, End voice, and Switch to typing. Also try a quiet pause and a short
-follow-up. Test with the expected browser, microphone, language, and speakers or
-headphones. Speech recognition can mishear names and numbers; let participants
-correct the conversation by speaking again or switching to text.
+Test with the browser, microphone, language, and speakers or headphones your
+participants will use:
+
+1. Start voice and allow microphone access.
+2. Listen to the opening.
+3. Ask a question and listen to the complete reply.
+4. Check that the interface returns to Listening.
+5. Try a quiet pause, then a short follow-up.
+6. Check that End voice stops the session.
+7. Start voice again and check that Switch to typing returns you to the text box.
+
+Speech recognition can mishear names and numbers. Let participants correct the
+conversation by speaking again or switching to text.
 
 If a paid provider becomes unavailable, Studio may offer browser voice or switch
 to it automatically where supported. Check the status or error message. For permission failures,

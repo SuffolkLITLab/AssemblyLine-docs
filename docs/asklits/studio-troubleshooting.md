@@ -82,12 +82,23 @@ you can speak, hear a reply, and speak again.
 
 ## Ask for help
 
-Send the administrator or operator the AskLit link or ID, the affected workspace,
-the action you tried, the time of the error, the visible message, and whether it
-happens in Preview or published chat. For voice, include the browser, device,
-voice mode, and stage where it stopped. Share a short example that reproduces the
-problem and does not contain confidential information. Leave out passwords, API
-keys, and private transcripts.
+Send the administrator or operator:
+
+- The AskLit link or ID
+- The affected workspace
+- The action you tried
+- The time of the error
+- The visible error message
+- Whether it happens in Preview or published chat
+
+For voice problems, also include:
+
+- Browser and device
+- Voice mode
+- The stage where it stopped
+
+Share a short example that reproduces the problem and does not contain confidential
+information. Leave out passwords, API keys, and private transcripts.
 
 For the Suffolk service, contact [litlab@suffolk.edu](mailto:litlab@suffolk.edu).
 For self-hosted installations, see the [deployment guide](studio-deployment.md).

@@ -16,8 +16,15 @@ People then use it through a chat screen.
 
 Start at [asklit.suffolklitlab.org](https://asklit.suffolklitlab.org) to build
 and publish an assistant. The [builder guide](studio.md) covers account setup,
-model and voice choices, testing, and sharing. Start with its [task index](studio.md#find-the-task-you-need), or go directly to [sources and prompts](studio-sources.md), [evaluation](studio-evaluation.md), [voice](studio-voice.md), [publishing](studio-publishing.md), or [troubleshooting](studio-troubleshooting.md). For a separate Court Forms Online
-frontend, see the [CFO integration guide](court-forms-online.md). The
+model and voice choices, testing, and sharing. Start with its [task index](studio.md#find-the-task-you-need), or open a guide:
+
+- [Sources and prompts](studio-sources.md)
+- [Evaluation](studio-evaluation.md)
+- [Voice](studio-voice.md)
+- [Publishing](studio-publishing.md)
+- [Troubleshooting](studio-troubleshooting.md)
+
+For a separate Court Forms Online frontend, see the [CFO integration guide](court-forms-online.md). The
 [Streamlit Scaffolder](streamlit.md) is deprecated and documented for existing
 projects only.
 

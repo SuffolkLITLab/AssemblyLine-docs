@@ -95,8 +95,15 @@ Use simple, concrete images. If no topic is given, ask for one.
 Under **Conversation starters**, add `Write a haiku about a rainy courthouse.`
 Choose **Save**. Participants can click a starter to send it as their first message.
 
-For other tasks, describe the role, audience, source rules, response format, and
-what the assistant should do when information is missing. See
+For other tasks, describe:
+
+- The assistant's role
+- Its audience
+- Which sources it should use
+- The response format
+- What it should do when information is missing
+
+See
 [prompt examples and multiple topics](studio-sources.md#write-instructions).
 
 ### 4. Choose a model and voice settings
@@ -176,10 +183,12 @@ and keeps your draft. See [version and access details](studio-publishing.md).
 
 ## Access, links, and galleries
 
-Choose **Public** to list a published assistant in your organization's gallery
-when the gallery is enabled, **Unlisted** for anyone with the link, **Shared
-password** for visitors with an enabled code, or **Organization sign-in** for
-organization members and people allowed by its sign-in settings.
+Choose an access mode:
+
+- **Public** lists a published assistant in your organization's gallery when the gallery is enabled.
+- **Unlisted** allows anyone with the link to use it.
+- **Shared password** allows visitors with an enabled code to use it.
+- **Organization sign-in** allows organization members and people permitted by its sign-in settings to use it.
 
 An AskLit link combines an organization prefix and an assistant URL name. You
 edit the assistant part in Sharing; an administrator manages the organization
@@ -233,9 +242,14 @@ uploads → Allow files in chat**. Add **Instructions for uploaded files**, such
 deadline when none is stated.` Save and publish, then test with a sample file.
 
 Participants use the paperclip while typing. Attachments stay inside that single
-conversation and never enter the knowledge base. Limits are three files, 5 MB per
-file, 40 PDF pages, and 30,000 extracted characters per conversation. Formats
-include PDF, DOCX, PPTX, XLSX, ODT, text, Markdown, CSV, and HTML. Studio rejects
+conversation and never enter the knowledge base. Upload limits are:
+
+- Three files per conversation
+- 5 MB per file
+- 40 pages per PDF file
+- 30,000 extracted characters per conversation
+
+Supported formats include PDF, DOCX, PPTX, XLSX, ODT, text, Markdown, CSV, and HTML. Studio rejects
 unreadable or unsupported files. Keep example files nonconfidential and check the
 service's privacy information before collecting data.
 
@@ -248,10 +262,20 @@ edit a spoken turn before it sends. See
 ## Export and recovery
 
 Use **Settings → Export → Download workspace** to save reusable prompt and test
-settings. This export omits uploaded source files, user accounts, conversation
-history, and instructor notes, so keep separate backups of your source files.
-Import into an empty AskLit, reupload the sources, and review the settings in Studio
-before publishing. [Export and reuse](studio-publishing.md#export-copy-and-reuse-an-asklit)
+settings. This export omits:
+
+- Uploaded source files
+- User accounts
+- Conversation history
+- Instructor notes
+
+Keep separate backups of your source files. To reuse the export:
+
+1. Import it into an empty AskLit.
+2. Reupload the sources.
+3. Review the settings in Studio before publishing.
+
+[Export and reuse](studio-publishing.md#export-copy-and-reuse-an-asklit)
 explains what carries over and what to configure again.
 
 Keep original copies of your source files in case you remove one by mistake, and

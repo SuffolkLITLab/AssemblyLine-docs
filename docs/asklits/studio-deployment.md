@@ -14,9 +14,12 @@ worker for indexing, evaluations, exports, and deletion cleanup. A Next.js clien
 such as CFO can remain a static export. The [deprecated Streamlit workflow](streamlit.md) remains
 independent.
 
-For configuration details, see the repository's [hosted deployment guide](https://github.com/SuffolkLITLab/asklit/blob/main/docs/hosted-deployment.md),
-[Supabase guide](https://github.com/SuffolkLITLab/asklit/blob/main/docs/supabase-deployment.md),
-and [Fly runbook](https://github.com/SuffolkLITLab/asklit/blob/main/docs/fly-hosted-deployment.md).
+For configuration details, see:
+
+- [Hosted deployment guide](https://github.com/SuffolkLITLab/asklit/blob/main/docs/hosted-deployment.md)
+- [Supabase guide](https://github.com/SuffolkLITLab/asklit/blob/main/docs/supabase-deployment.md)
+- [Fly runbook](https://github.com/SuffolkLITLab/asklit/blob/main/docs/fly-hosted-deployment.md)
+
 Verification counts in those guides record earlier test runs; check the latest
 run for current results.
 
@@ -28,9 +31,14 @@ From the AskLit repository, start local development with:
 ./run_all.sh
 ```
 
-The script creates a project-local `.venv`, installs dependencies when needed,
-uses your existing `.env.hosted` (or copies the development example), migrates
-the database, and starts the API with auto-reload plus the background worker.
+The script:
+
+1. Creates a project-local `.venv`.
+2. Installs dependencies when needed.
+3. Uses your existing `.env.hosted` or copies the development example.
+4. Migrates the database.
+5. Starts the API with auto-reload and the background worker.
+
 It displays “AskLit is ready” after checking the database connection. Open
 `http://localhost:8000`. Ctrl+C stops both processes. The first dependency
 installation can take several minutes. You need Python 3 and either `uv` or
@@ -241,9 +249,16 @@ Use a disposable PostgreSQL database with `ASKLIT_TEST_DATABASE_URL` to exercise
 PostgreSQL transaction behavior. Tests create isolated schemas; do not point a
 test harness at production. Optional live integration checks have separate setup.
 
-After deploying, check `/health`, sign in, open Admin, and verify an existing
-organization's member and usage views. With synthetic data, test creating an
-AskLit, indexing a document, previewing, publishing, and opening it through CFO.
+After deploying:
+
+1. Check `/health`.
+2. Sign in and open Admin.
+3. Verify an existing organization's member and usage views.
+4. Create an AskLit with synthetic data.
+5. Upload a document and check that indexing completes.
+6. Preview the AskLit.
+7. Publish it and open it through CFO.
+
 For a real model smoke test, choose `tiny` and one short query; rely on the
 fake-provider suite for routine regression checks.
 

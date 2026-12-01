@@ -23,9 +23,14 @@ For the Suffolk service, request access from [litlab@suffolk.edu](mailto:litlab@
 5. Create the invitation link and share it with the recipient. **Studio does not
    send the email for you.**
 
-Admin-issued invitations are single-use, tied to one email and organization,
-expire after seven days, and include hosting approval. You can revoke pending
-invitations. Invitations created by school administrators do not grant
+Admin-issued invitations:
+
+- Work once
+- Apply to one email and organization
+- Expire after seven days
+- Include hosting approval
+
+You can revoke pending invitations. Invitations created by school administrators do not grant
 service-wide hosting approval.
 
 Creating a school does not add you to it, so invite an owner to manage its
@@ -163,8 +168,14 @@ Archive it first, then select **Delete permanently** in the archived list. The
 in-app confirmation explains the consequences and requires the organization name.
 This is appropriate only when you accept losing its history.
 
-Deletion removes the school's AskLits, revisions, knowledge bases, conversations,
-attachments, invitations, membership records, and per-school usage history.
+Deletion removes the school's:
+
+- AskLits and revisions
+- Knowledge bases
+- Conversations and attachments
+- Invitations and membership records
+- Per-school usage history
+
 Studio removes managed local logins (leaving shared OAuth identities intact) and
 queues private original files and export ZIPs for background deletion. Keep the
 worker running to finish cleanup; a storage outage retries deletion later without
