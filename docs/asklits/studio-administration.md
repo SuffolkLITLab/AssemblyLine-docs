@@ -81,7 +81,7 @@ Operators can change this policy as described in
 
 ## Manage voice access and credentials
 
-Browser voice does not need paid-speech opt-in. For **STT–LLM–TTS**, use the workspace's
+You do not need to enable paid speech to use browser voice. For **STT–LLM–TTS**, use the workspace's
 **Voice** settings to allow paid transcription and read-aloud services and set
 the daily speech-request allowance. The operator must also configure supported
 providers. An exchange usually uses two speech requests plus a text-model call.
@@ -122,9 +122,9 @@ workspace settings.
 
 Usage includes provider attempts from public chat, preview, and evaluation,
 including model judging. Reports distinguish successful, failed, unfinished,
-and unknown-cost calls. Estimates come from recorded token counts and configured
-rates; they are estimates rather than invoices and exclude Fly and Supabase
-hosting charges. Usage reports never expose visitors' prompts or answers to school
+and unknown-cost calls. Studio estimates costs from recorded token counts and configured rates. These
+figures exclude Fly and Supabase hosting charges; check provider invoices for
+actual charges. Usage reports never expose visitors' prompts or answers to school
 administrators.
 
 The Suffolk deployment starts with a **$100 monthly AI allowance**, measured by

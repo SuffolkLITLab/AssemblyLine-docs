@@ -15,14 +15,14 @@ at any time.
 
 ## Choose a voice mode
 
-Open **Settings → Voice for participants** and check **Enable voice**. Choose a
-mode based on the provider access and experience you need:
+Open **Settings → Voice for participants** and check **Enable voice**. The table below explains
+how each mode works and what you need to use it:
 
 | Mode | How a turn works | Setup |
 | --- | --- | --- |
 | Browser | Browser recognizes speech → selected text model answers → browser reads the reply | Participant needs a compatible browser and microphone permission |
 | STT–LLM–TTS | Speech service transcribes audio → selected text model answers → speech service reads the reply | Organization must allow paid speech and have configured providers |
-| Voice-to-voice | A voice model receives microphone audio and returns a spoken response | Select an available voice model and an authorized billing source |
+| Voice-to-voice | A voice model receives microphone audio and returns a spoken response | Select an available voice model and choose who pays for its calls |
 
 STT means speech-to-text, and TTS means text-to-speech. Browser mode avoids paid
 speech calls through AskLit, though the text model still uses resources and the
@@ -66,7 +66,7 @@ and voice can stop working when allowances or provider limits run out.
    credentials, or Creator's personal credentials, as permitted.
 3. Choose an available **Voice model**. Read the billing or availability message
    beneath the controls.
-4. Set the voice preference. If the chosen model exposes an extended-thinking
+4. Set the voice preference. If the model offers an extended-thinking
    option, test its effect on response quality and delay before enabling it.
 5. Save, preview, and publish.
 
@@ -78,8 +78,8 @@ models to the text-model selector.
 Choose a provider, enter the required fields, and save. Studio shows which
 providers have saved keys while hiding the secret itself after saving, so keep
 your own secure copy. Removing or replacing a key can interrupt assistants that
-rely on it. Published assistants set to creator funding bill participant voice
-calls to the creator's configured keys—review funding before sharing widely or
+rely on it. If you choose Creator's personal credentials, participant voice calls use that
+creator's provider account. Check who will pay before sharing the AskLit or
 transferring ownership.
 
 If local development rejects saving provider keys because it uses the default

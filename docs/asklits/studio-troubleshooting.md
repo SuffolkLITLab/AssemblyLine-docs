@@ -9,7 +9,7 @@ description: Resolve common account, source, evaluation, voice, publication, and
 
 Start with the error message in Studio. For background jobs, expand **Activity**
 and note the task type and status. Fix the underlying cause before retrying;
-repeating a request will not fix missing permissions or an exhausted allowance.
+repeating a request will not fix missing permissions or a usage limit you have reached.
 
 [Return to the builder guide](studio.md).
 
@@ -18,7 +18,7 @@ repeating a request will not fix missing permissions or an exhausted allowance.
 | Problem | What to try |
 | --- | --- |
 | I cannot find my AskLit | Check the workspace selector and the sign-in method. Using the same email with different sign-in methods does not merge accounts automatically. Ask an administrator whether the organization was archived. |
-| I can sign in but cannot build or publish | Check the hosting-approval message and your workspace role. Ask the organization administrator or service operator for the access shown as missing. |
+| I can sign in but cannot build or publish | Check the hosting-approval message and your workspace role. Ask the organization administrator or service operator to check your permissions. |
 | My invitation fails | Confirm that you are using the intended account and that the invitation is unused and under seven days old. Ask for a new invitation if it expired. |
 | I need to change my password | Use **Change password** when signed in with a local account. For a forgotten password, contact the administrator who manages that local account. |
 | I do not see Admin | Admin is a platform-operator role. Use **Workspace → Members & settings** for organization administration. |
@@ -30,7 +30,7 @@ repeating a request will not fix missing permissions or an exhausted allowance.
 | A document stays at Preparing | Inspect Activity. On a self-hosted installation, confirm the worker is running. Ask the operator about storage or embedding failures. |
 | A document shows Failed | Read the task error. Check that the file contains extractable text, repair it, remove the failed row, and upload again. |
 | Studio says the document already exists | Identical content is a duplicate; an active filename must also be unique within its collection. Remove the old file before replacing it, or use a different filename to compare versions. |
-| The answer seems to ignore my packet | Check the selected prompt, collection name, exact connected filenames, and Ready status. Ask a question with a clear answer in the packet, then inspect retrieved passages. |
+| The answer seems to ignore my packet | Check the selected prompt, knowledge-base name, and connected filenames. Make sure the files show Ready. Ask a question with a clear answer in the packet, then inspect retrieved passages. |
 | Sources contain irrelevant material | Narrow the collection or connected files. Test a lower passage limit and clearer document headings. |
 | A source-based answer is still wrong | Compare each claim with the original source. Improve the prompt's missing-information rules and add the case to evaluation. Retrieval alone does not ensure correctness. |
 | Sources are missing from participant chat | Check **Show citations and reference excerpts to participants**, then confirm that a new conversation uses the intended publication. |
@@ -61,7 +61,7 @@ Knowledge-base uploads and participant attachments have different limits. See
 | Speech is misheard | Check the selected language where available, reduce background noise, and correct the conversation by speaking again or switching to typing. |
 | I see Thinking but hear nothing yet | Wait for the model response. If the text arrives without sound, check volume, output device, and browser playback restrictions. Read any error, then end and restart voice if needed. |
 | Voice stops after a pause or tab change | Read the timeout or session message. Return to the tab and choose Start voice again, or start a new conversation if you reach the turn limit. |
-| A voice model is disabled or unavailable | Check the billing message, organization policy, selected provider, and configured keys with an administrator. |
+| A voice model is disabled or unavailable | Ask an administrator to check the billing message, organization settings, provider, and saved keys. |
 | Voice switched to the browser | The paid provider may have failed or reached an allowance. Check the message and provider status. |
 | The opening sounds outdated | Save the intended opening, publish, clear its voice cache if needed, and test a fresh session. |
 | I want to type or attach a file | Choose **Switch to typing**. It ends voice and restores the composer and paperclip when uploads are enabled. |

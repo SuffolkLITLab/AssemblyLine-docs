@@ -26,8 +26,8 @@ projects only.
 
 ## What an AskLIT is (and is not)
 
-An AskLIT runs on an existing AI model (without training a new one) inside a
-four-step workflow:
+An AskLIT uses an existing AI model. Here is what happens when someone sends
+a message:
 
 1. A user asks a question or gives an instruction.
 2. AskLIT finds relevant passages in the documents you uploaded, if any.
@@ -102,8 +102,7 @@ policy, fictional case packet, statute excerpt, or referral guide. Keep source
 collections small and approved. Never upload confidential client information.
 
 If a prompt points to an empty knowledge base, the app answers from the model’s
-general background knowledge. A fluent answer does not mean the model drew from
-your documents.
+general background knowledge. Check the sources even when an answer sounds convincing.
 
 ### 3. A chat
 
@@ -113,7 +112,7 @@ explains how to turn those observations into repeatable tests.
 
 ## A small example: the Haiku AskLIT
 
-This small example shows the core workflow with no source documents needed.
+This small example shows the core workflow without source documents.
 
 ### Goal
 

@@ -32,7 +32,7 @@ From the AskLit repository, start local development with:
 The script creates a project-local `.venv`, installs dependencies when needed,
 uses your existing `.env.hosted` (or copies the development example), migrates
 the database, and starts the API with auto-reload plus the background worker.
-It reports readiness after the database health check passes. Open
+It displays “AskLit is ready” after checking the database connection. Open
 `http://localhost:8000`. Ctrl+C stops both processes. The first dependency
 installation can take several minutes. You need Python 3 and either `uv` or
 Python's `venv`/`pip` support.
@@ -59,8 +59,8 @@ python -m asklit.hosted.worker
 
 Open `http://localhost:8000`. Development credentials default to
 `dev@asklit.local` / `asklit`; override them with `ASKLIT_DEV_USERNAME` and
-`ASKLIT_DEV_PASSWORD`. `cp -n` preserves an existing `.env.hosted`, so inspect
-existing configuration before expecting these defaults.
+`ASKLIT_DEV_PASSWORD`. `cp -n` preserves an existing `.env.hosted`, so check
+that file if these credentials do not work.
 
 Development mode supports SQLite at `sqlite:///hosted-data/hosted.sqlite3`, one
 API process, and one worker. It is restricted to loopback deployment. Editing

@@ -55,7 +55,7 @@ The link has an organization prefix and an AskLit URL name, for example
 Edit the last part in **AskLit link**, using lowercase letters, numbers, and
 hyphens. An administrator controls the organization prefix.
 
-Choose a durable URL name before distributing links. Use **Copy link** after
+Choose a URL name you expect to keep before sharing the link. Use **Copy link** after
 saving changes and update course materials or websites that use a changed URL.
 You can edit **Title** later without changing the URL.
 
@@ -72,22 +72,21 @@ assistant does not appear.
 
 ## Publish and check the participant experience
 
-1. Confirm that the intended sources show **Ready**.
+1. Check that the source documents you want to use show **Ready**.
 2. Preview the selected prompt, model, opening, sources, and response behavior.
 3. Run your evaluation questions and inspect failures.
 4. Check student instructions, citation visibility, uploads, voice, and any
    instructor-note sharing settings.
 5. Save the intended access mode and URL.
 6. Choose **Publish** at the top of the editor and confirm. Studio saves the
-   draft and creates a publication.
+   draft and creates a published version.
 7. Choose **Open AskLit** and test in a private browser window. Start a fresh
    conversation and check access, topic selection, a representative question,
    and enabled voice or upload features.
 8. Share the link after those checks.
 
-Participants can use **Save transcript as PDF** in the hosted chat to save only
-the conversation in their own browser (it does not create an organization-wide
-report). Tell participants whether your exercise expects them to keep or submit a
+Participants can use **Save transcript as PDF** to download the conversation
+from their browser. Tell participants whether your exercise expects them to keep or submit a
 transcript.
 
 ## Update or roll back a publication
@@ -118,7 +117,7 @@ operator—rolling back cannot erase past conversations, saved copies, or backup
 
 ### Download a reusable workspace
 
-Choose **Settings → Export → Download workspace**. The exported YAML file carries
+Choose **Settings → Export → Download workspace**. The YAML file includes
 prompt profiles, source filenames, evaluation questions and rubrics, and supported
 display and retrieval settings.
 
@@ -129,7 +128,7 @@ publication history, voice setup, or upload settings.
 
 ### Create a copy in another workspace
 
-1. Download the source AskLit's workspace and retain its original documents.
+1. Download the original AskLit's workspace and keep copies of its source documents.
 2. Select the destination workspace and create a new, empty AskLit.
 3. Open **Settings → Export → Import workspace** and select the YAML file.
 4. Review the import notice and reupload the named source files.
@@ -159,18 +158,18 @@ AskLits. Owners can also manage administrator and owner roles. Use
 [Members & settings](studio-administration.md#manage-your-workspace) to invite a
 colleague or request the role needed for shared work.
 
-Avoid editing the same AskLit at the same time. If Studio warns that the draft
+Avoid editing an AskLit while a colleague is also editing it. If Studio warns that the draft
 changed elsewhere, copy any unsaved text, reload the latest draft, and reapply
 your changes.
 
 An organization administrator can transfer an AskLit under **Settings → Ownership
 & archive**. Enter the recipient's member ID and select **Transfer ownership**.
 The recipient must be a member of the same organization and eligible to author.
-Ask an administrator for the ID if you cannot find it. Transferring changes the
-owner within the same organization without moving the assistant elsewhere.
+Ask an administrator for the ID if you cannot find it. The AskLit stays in the
+same organization after the transfer.
 
-Transferring clears personal voice grants, so check creator-funded voice settings,
-test, and republish if needed. To create a separate copy in another organization,
+After a transfer, the AskLit loses permission to use the previous owner's
+personal voice credentials. Check its voice settings, test, and republish if needed. To create a separate copy in another organization,
 export and import the workspace instead.
 
 ## Pause or retire an assistant
@@ -180,7 +179,7 @@ history so you can publish or activate a version later.
 
 **Settings → Ownership & archive → Archive AskLit** hides the assistant from
 active author lists and disables public conversations. Because the editor has no
-restore button, export reusable work first and contact the operator if you need to
+restore button, download a workspace copy first and contact the operator if you need to
 recover an archived AskLit.
 
 Archiving an organization affects all its AskLits. Organization restore and

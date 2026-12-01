@@ -15,13 +15,13 @@ models, or retrieval settings.
 
 ## Preview a conversation
 
-Select the intended prompt in **Instructions**, save, and open **Preview**. Ask a
+Select the prompt you want to test in **Instructions**, save, and open **Preview**. Ask a
 question, follow up, and inspect the answer and sources. Use **New conversation**
 when you want to remove earlier messages from the comparison. Changing profiles
 also resets the preview conversation.
 
-Test how participants will actually use the assistant: try a short question, a
-long question, a follow-up, an unsupported request, plus file uploads and voice
+Test how participants will actually use the assistant: try short and long questions,
+follow-ups, requests outside the assistant's scope, file uploads, and voice
 if enabled. Preview tests your draft; test the published link in a fresh session
 before sharing.
 
@@ -47,7 +47,7 @@ Studio supports up to 120 questions. Each test case runs as a single turn, so us
 
 ## Choose an expected-answer check
 
-Use the narrowest check that measures your requirement:
+Choose a check that matches what you want the answer to do:
 
 | Expected field | What passes |
 | --- | --- |
@@ -59,7 +59,7 @@ Use the narrowest check that measures your requirement:
 | `llm-rubric:States that the packet does not specify a date.` | A judge model decides whether the answer meets the rule |
 | Empty | No expected-answer grade; review the response yourself |
 
-The `contains-any` and `contains-all` lists use commas. A substring check can pass
+The `contains-any` and `contains-all` lists use commas. A contains check can pass
 an incorrect sentence such as “Friday is not the date,” so inspect the answer's
 meaning. Exact-text matching is often too strict for open-ended replies.
 
@@ -99,8 +99,9 @@ separate file from the questions CSV).
    then save.
 
 Studio samples part of the prompt's connected sources and adds new rows to your
-list, up to the 120-question limit. Because the sample may omit pages and generated answers can be wrong, check every row and add your own edge cases and
-missing-information tests.
+list, up to the 120-question limit. Review each row: the sample may omit pages,
+and generated answers can be wrong. Add questions about unusual situations and
+information the sources do not provide.
 
 ## Run one configuration
 
@@ -140,4 +141,4 @@ unchanged for participant chat.
 
 Fix unclear expected answers as well as weak prompts. High scores reflect only
 the questions in your test set, so manually test a few fresh questions and the
-full participant flow before publishing.
+published chat before sharing it.
