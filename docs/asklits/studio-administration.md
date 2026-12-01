@@ -8,8 +8,7 @@ description: Manage school organizations, invitations, approvals, usage, archive
 # Administer hosted AskLITs
 
 Only platform operators see the **Admin** button. Organization owners and
-administrators manage their own school through **Workspace → Members & settings**;
-a school administrator role does not include platform operator access.
+administrators manage their own school through **Workspace → Members & settings**.
 
 For a new installation, see [Bootstrap an administrator](studio-deployment.md#bootstrap-an-administrator).
 For the Suffolk service, request access from [litlab@suffolk.edu](mailto:litlab@suffolk.edu).

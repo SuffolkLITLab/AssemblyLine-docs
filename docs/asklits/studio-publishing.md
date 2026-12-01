@@ -8,7 +8,6 @@ description: Control access, publish and roll back versions, export work, transf
 # Publish, share, and maintain an AskLit
 
 Use **Save** while building. Publish when the assistant is ready for participants.
-Access settings, drafts, and published versions have separate controls.
 
 [Return to the builder guide](studio.md).
 
@@ -66,7 +65,7 @@ what it helps them do. A gallery listing requires all of the following:
 - The organization is active.
 - An administrator has enabled its gallery.
 
-Drafts never appear in the gallery until you publish them. See
+See
 [gallery troubleshooting](studio-troubleshooting.md#publishing-and-access) if the
 assistant does not appear.
 

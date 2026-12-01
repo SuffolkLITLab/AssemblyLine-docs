@@ -99,7 +99,7 @@ separate file from the questions CSV).
    then save.
 
 Studio samples part of the prompt's connected sources and adds new rows to your
-list, up to the 120-question limit. Review each row: the sample may omit pages,
+list, up to the 120-question limit. The sample may omit pages,
 and generated answers can be wrong. Add questions about unusual situations and
 information the sources do not provide.
 

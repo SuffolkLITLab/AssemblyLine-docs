@@ -8,8 +8,7 @@ description: Resolve common account, source, evaluation, voice, publication, and
 # Troubleshoot an AskLit
 
 Start with the error message in Studio. For background jobs, expand **Activity**
-and note the task type and status. Fix the underlying cause before retrying;
-repeating a request will not fix missing permissions or a usage limit you have reached.
+and note the task type and status. Find the matching problem below.
 
 [Return to the builder guide](studio.md).
 
@@ -32,7 +31,7 @@ repeating a request will not fix missing permissions or a usage limit you have r
 | Studio says the document already exists | Identical content is a duplicate; an active filename must also be unique within its collection. Remove the old file before replacing it, or use a different filename to compare versions. |
 | The answer seems to ignore my packet | Check the selected prompt, knowledge-base name, and connected filenames. Make sure the files show Ready. Ask a question with a clear answer in the packet, then inspect retrieved passages. |
 | Sources contain irrelevant material | Narrow the collection or connected files. Test a lower passage limit and clearer document headings. |
-| A source-based answer is still wrong | Compare each claim with the original source. Improve the prompt's missing-information rules and add the case to evaluation. Retrieval alone does not ensure correctness. |
+| A source-based answer is still wrong | Compare each claim with the original source. Improve the prompt's missing-information rules and add the case to evaluation. |
 | Sources are missing from participant chat | Check **Show citations and reference excerpts to participants**, then confirm that a new conversation uses the intended publication. |
 | An uploaded participant file is rejected | Check its format, size, PDF page count, and the conversation's file/text limits. A scan may need text recognition (OCR). The upload error may also tell you the server lacks conversion support for that format. |
 

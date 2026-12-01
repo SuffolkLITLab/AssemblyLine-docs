@@ -12,9 +12,6 @@ An **AskLIT is a simple, focused AI application built to do one task well**.
 You give it instructions and, if needed, a small collection of documents.
 People then use it through a chat screen.
 
-AskLit Studio lets you build an assistant for a specific question, task,
-audience, or learning exercise without coding an application from scratch.
-
 ## Choose an authoring workflow
 
 Start at [asklit.suffolklitlab.org](https://asklit.suffolklitlab.org) to build
@@ -24,7 +21,7 @@ frontend, see the [CFO integration guide](court-forms-online.md). The
 [Streamlit Scaffolder](streamlit.md) is deprecated and documented for existing
 projects only.
 
-## What an AskLIT is (and is not)
+## How an AskLIT answers a message
 
 An AskLIT uses an existing AI model. Here is what happens when someone sends
 a message:
@@ -34,20 +31,6 @@ a message:
 3. AskLIT sends the user’s message, your instructions, and those passages to
    the model.
 4. The model writes a response in the role and format you requested.
-
-The documents are optional. A haiku writer does not need a knowledge base, while a
-housing-rights helper usually does. In both cases, the **system prompt** keeps
-the app focused.
-
-### Similar tools
-
-| Tool or approach | Main job | What an AskLIT adds |
-| --- | --- | --- |
-| **General-purpose chat assistant** | Talk about almost anything. | A narrower role that is easier to explain, test, and teach. |
-| **Document or search chatbot** | Find answers in a collection of documents. | The option to use documents while also simulating a person, coaching a skill, or following a special format. |
-| **Form or workflow app** | Ask fixed questions and apply fixed rules. | Open-ended conversation that can respond to each user turn. |
-| **Simulation tool** | Let someone practice a conversation. | A fictional role, a case packet, and a separate debrief or feedback role. |
-| **AI evaluation tool** | Test whether an AI response meets expectations. | Evaluation built into the same project you are building. |
 
 AskLITs work well for:
 
@@ -75,20 +58,6 @@ A system prompt is the app’s standing set of instructions. It tells the model:
 - How to format the response
 - What boundaries to respect
 
-A prompt sets behavior, while a knowledge base supplies facts. Telling a model
-"You know landlord-tenant law" cannot replace uploading an approved source packet.
-
-#### What makes a system prompt good?
-
-A good system prompt is:
-
-- **Specific:** Gives the app one clear job.
-- **Observable:** Describes behavior you can see and test.
-- **Ordered:** Tells the app what to do before listing exceptions.
-- **Bounded:** Explains what to do when a source does not contain the answer.
-- **Concise:** Avoids conflicting or redundant rules.
-
-Name the role, audience, task, response format, and key limits; "Be helpful" alone is too vague.
 The [Studio guide](studio.md#3-write-instructions) shows how to enter and test a prompt.
 
 ### 2. A knowledge base
@@ -112,15 +81,10 @@ explains how to turn those observations into repeatable tests.
 
 ## A small example: the Haiku AskLIT
 
-This small example shows the core workflow without source documents.
-
 ### Goal
 
 Build an AskLIT called **Haiku helper** whose sole task is to turn a user’s topic
 into a three-line haiku.
-
-You can check results at a glance: any formatting error comes from your prompt or
-the model, with no source documents involved.
 
 ### Try three prompt versions
 
@@ -157,7 +121,7 @@ Write a haiku about a rainy courthouse.
 Write a haiku about a missed deadline.
 ```
 
-Compare the responses:
+Check each response for:
 
 - Exactly three lines
 - Direct connection to the topic
@@ -165,7 +129,7 @@ Compare the responses:
 - Concrete imagery
 - Approximate 5-7-5 syllable structure
 
-Compare the results and choose the shortest prompt that reliably produces the format you want.
+Choose the shortest prompt that reliably produces the format you want.
 
 :::tip
 
@@ -193,17 +157,7 @@ Ask what you don't know
 
 The wording will vary. Look for three lines on topic with no extra commentary.
 
-### Key takeaways
-
-This small example shows five habits that carry over to larger assistants:
-
-- **The prompt controls behavior:** It sets the role and response format.
-- **Treat prompt edits as experiments:** Add rules only to fix problems you actually see.
-- **Knowledge bases are optional:** Attach documents only when answers must come from specific sources.
-- **Chat is a preview tool:** Use it to spot edge cases.
-- **Keep the scope narrow:** Single-purpose tools are easier to build, test, and evaluate.
-
-Next, you can replace the haiku prompt with a simulated client, a housing handbook, or a supervisor review checklist. The [builder guide](studio.md) walks through creating and publishing an assistant.
+The [builder guide](studio.md) walks through creating and publishing an assistant.
 
 ## Safe starting rules
 

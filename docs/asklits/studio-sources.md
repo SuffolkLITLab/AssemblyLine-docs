@@ -8,8 +8,7 @@ description: Prepare documents, manage knowledge bases, write instructions, and 
 # Sources and prompts
 
 Use **Knowledge bases** to manage reference documents and **Instructions** to tell
-the assistant how to respond. Start with one prompt and one source collection.
-Add more when you have a clear reason to separate topics or behaviors.
+the assistant how to respond.
 
 [Return to the builder guide](studio.md).
 
