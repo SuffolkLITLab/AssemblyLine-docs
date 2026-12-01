@@ -7,9 +7,9 @@ description: Manage school organizations, invitations, approvals, usage, archive
 
 # Administer hosted AskLITs
 
-The **Admin** button is available to platform operators. Organization owners and
-administrators instead manage their own school through **Workspace → Members &
-settings**. A school administrator is not automatically a platform operator.
+Only platform operators see the **Admin** button. Organization owners and
+administrators manage their own school through **Workspace → Members & settings**;
+a school administrator role does not include platform operator access.
 
 For a new installation, see [Bootstrap an administrator](studio-deployment.md#bootstrap-an-administrator).
 For the Suffolk service, request access from [litlab@suffolk.edu](mailto:litlab@suffolk.edu).
@@ -18,37 +18,85 @@ For the Suffolk service, request access from [litlab@suffolk.edu](mailto:litlab@
 
 1. Open **Admin → Organizations → Add organization**.
 2. Enter the school name and URL prefix, such as `example-law`. The prefix is
-   unique across the service and uses lowercase letters, numbers, and dashes.
+   unique across the service and uses lowercase letters, numbers, and hyphens.
 3. Open **Members, invitations & usage** for the school.
 4. Enter the professor's email and select Author, Administrator, or Owner.
 5. Create the invitation link and share it with the recipient. **Studio does not
    send the email for you.**
 
-An Admin-issued invitation is tied to the email and organization, expires in
-seven days, can be used once, and includes hosting approval. Pending invitations
-can be revoked. Ordinary invitations created by school administrators do not
-independently grant service-wide hosting approval.
+Admin-issued invitations are single-use, tied to one email and organization,
+expire after seven days, and include hosting approval. You can revoke pending
+invitations. Invitations created by school administrators do not grant
+service-wide hosting approval.
 
-Provisioning a school does not add the service operator to it. Invite an owner
-who will manage that school's AskLits. Local accounts are managed by one school;
-do not create a second local account with the same email or expect a cross-school
-invitation to move an existing one automatically.
+Creating a school does not add you to it, so invite an owner to manage its
+AskLits. Each local account belongs to one school—avoid creating a second local
+account with the same email, and note that inviting a local account to another
+school will not move it automatically.
 
 The member list and usage table support arrangements for a few professors at a
 school, but there is no enforced seat limit, billing subscription, or automatic
 invoice. Agree on fees and allowances separately.
 
+## Manage your workspace
+
+Open **Workspace → Members & settings** to manage your organization. Use the
+Members list to review roles and **Invite someone** to create a one-use link.
+Share the link yourself; Studio does not send invitation email. Organization
+invitations expire after seven days.
+
+Members manage their own AskLits. Administrators can manage the organization's
+AskLits and ordinary members. Owners can also manage administrators and owners.
+Keep an active owner when changing roles. For ownership handoff, follow
+[Transfer ownership](studio-publishing.md#collaborate-and-transfer-ownership).
+
+Under **Gallery, links & sign-in**, set the gallery name and URL prefix, enable
+its gallery, and choose whether the organization appears in search and accepts
+join requests. Review pending requests in the membership area. Google Workspace
+domains and Microsoft tenant rules grant participant access to restricted
+AskLits only, without granting authoring approval.
+
+## Manage users from Admin
+
+Platform operators can open a user's management controls from the account list
+to review organization memberships, roles, hosting approval, and available
+account actions. The AskLits control lists work owned by that user. Review the
+selected user and organization before changing a role or account setting.
+
+Organization-managed local accounts also appear under **Members & settings →
+Local accounts** when that feature is enabled. Create accounts, reset passwords,
+or disable access there. Share any initial password directly with the recipient,
+who must change it at sign-in.
+
 ## Open registration
 
-During the December 2026 trial, authors can create local accounts without hosting
-approval. The hosting-approval panel and approval status labels are hidden while
-this policy is active. Usage reports, organization controls, and the $100 monthly
-AI allowance remain available. Existing approvals are preserved; trial accounts
-are not permanently approved. When the trial expires, unapproved authors need
-approval to continue authoring and serving model answers.
+The sign-in page reflects the installation's current registration policy. During
+an open-registration period, people can create local accounts without hosting
+approval, and Studio hides approval controls. Existing approvals remain saved,
+and trial accounts keep their saved work. When the trial ends, unapproved authors
+need approval to keep authoring and serving model answers.
 
-Operators can extend or disable the trial using Fly settings; see
+Operators can change this policy as described in
 [Registration policy](studio-deployment.md#registration-policy).
+
+## Manage voice access and credentials
+
+Browser voice needs no paid-speech opt-in. For **STT–LLM–TTS**, use the workspace's
+**Voice** settings to allow paid transcription and read-aloud services and set
+the daily speech-request allowance. The operator must also configure supported
+providers. An exchange usually uses two speech requests plus a text-model call.
+
+Voice-to-voice models have separate availability and funding controls. Review
+those controls and **Organization voice provider keys** before asking builders
+to select a model. Builders can also configure **My voice provider keys** for
+creator-funded voice, where permitted. Follow the
+[voice setup guide](studio-voice.md#configure-voice-to-voice).
+
+Studio hides saved credentials after you enter them, so keep a secure copy.
+Replacing or removing a key affects assistants that rely on it; test them after
+rotating keys. Because provider bills and application allowances can cover
+different usage, check each assistant's billing source rather than assuming a
+workspace allowance covers every voice call.
 
 ## Approve accounts and manage local logins
 
@@ -57,21 +105,12 @@ filter pending, approved, or deleted requests. Review requests before approving
 hosting. An OAuth login by itself does not authorize someone to incur hosted AI
 costs. Approving hosting is separate from assigning a school role.
 
-**Delete request** hides a pending request; it does not delete the account or
-historical records. Find it under **Deleted requests** to restore it. Approved
-accounts and operator accounts are protected from this action.
+**Delete request** hides a pending request without deleting the account or its
+historical records; restore it later under **Deleted requests**. You cannot delete
+requests for approved accounts or operator accounts.
 
-When local accounts are enabled for a school, its administrators can create,
-disable, and reset them under **Workspace → Members & settings → Local accounts**.
-Administrator-created initial passwords must be changed by the recipient.
-Disabling or resetting an account revokes access as appropriate. Keep local
-passwords out of shared documentation and public issue trackers.
-
-For organization-restricted visitor access, configure verified Google Workspace
-domains or Microsoft tenant IDs in **Gallery, links & sign-in**. You can enter
-multiple domains. Microsoft authorization uses tenant IDs rather than trusting
-an email suffix. These rules govern visitor access; they are not a blanket
-hosting approval for everyone at the university.
+For local account and sign-in settings, follow [Manage your workspace](#manage-your-workspace)
+and [Manage users from Admin](#manage-users-from-admin).
 
 ## Monitor requests and cost
 
@@ -83,16 +122,17 @@ workspace settings.
 
 Usage includes provider attempts from public chat, preview, and evaluation,
 including model judging. Reports distinguish successful, failed, unfinished,
-and unknown-cost calls. Estimates use recorded token counts and configured
-rates. They are not invoices and do not include Fly/Supabase hosting charges.
-Usage reports do not expose visitors' prompts or answers to school administrators.
+and unknown-cost calls. Estimates come from recorded token counts and configured
+rates; they are estimates rather than invoices and exclude Fly and Supabase
+hosting charges. Usage reports never expose visitors' prompts or answers to school
+administrators.
 
 The Suffolk deployment starts with a **$100 monthly AI allowance**, measured by
 UTC calendar month. The application reserves a conservative amount before a
 model call; an unfinished or unknown-cost call can retain that reservation.
 An AWS budget also sends alerts and can deny model invocation to the runtime
-identity. AWS billing data is delayed, so the cloud budget alone is not an
-instantaneous hard spending cap.
+identity. Because AWS billing data lags behind live traffic, the cloud budget
+alone cannot act as an instant spending cap.
 
 | Visible reference | Meaning and operator response |
 | --- | --- |
@@ -126,16 +166,16 @@ This is appropriate only when you accept losing its history.
 
 Deletion removes the school's AskLits, revisions, knowledge bases, conversations,
 attachments, invitations, membership records, and per-school usage history.
-Managed local logins are removed; shared OAuth identities remain. Private original
-files and export ZIPs are queued for background removal. A storage outage leaves
-the cleanup queued for retry rather than making the deleted school restorable.
-Keep the worker running to finish cleanup. Backups follow the deployment's
-separate backup-retention policy; this action does not rewrite old backups.
+Studio removes managed local logins (leaving shared OAuth identities intact) and
+queues private original files and export ZIPs for background deletion. Keep the
+worker running to finish cleanup; a storage outage retries deletion later without
+restoring the school. Existing backups remain under the deployment's separate
+backup-retention policy.
 
-Deletion waits for active work to finish. It is refused if the school manages a
-platform administrator's local login or a local login used by another school;
-resolve that account relationship first with the operator. There is no automatic
-transfer or recovery button for a deleted organization.
+Deletion waits for active work to finish. Studio refuses deletion if the school
+manages a platform administrator's local login or a local login used by another
+school—resolve that account link with the operator first. Deleted organizations
+have no automatic transfer or recovery button.
 
 Anonymous monthly spending totals remain so deleting a school cannot reset the
 AI budget. A minimal service audit retains the deletion action, actor, and resource

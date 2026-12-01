@@ -1,317 +1,265 @@
 ---
 id: studio
-title: Manage AskLITs in Studio
-sidebar_label: Hosted Studio
-description: Create, edit, evaluate, publish, and manage persistent AskLITs in the Suffolk LIT Lab hosted service.
+title: AskLit builder guide
+sidebar_label: Builder guide
+description: Build, test, publish, and maintain an AskLit with source documents, prompts, voice conversations, evaluations, and access controls.
 ---
 
-# Manage AskLITs in Studio
+# AskLit builder guide
 
-[AskLit Studio](https://asklit.suffolklitlab.org) keeps your assistants, prompts,
-knowledge bases, and published versions in one account. Use it to maintain an
-assistant over time, collaborate within a school, or provide the backend for a
-separate website such as Court Forms Online.
+Use [AskLit Studio](https://asklit.suffolklitlab.org) to build and publish a focused
+AI assistant without writing code. This guide walks you from a first draft to a
+maintained assistant in hosted Studio. The [older Streamlit workflow](streamlit.md)
+runs separately.
 
-The [Streamlit Scaffolder](streamlit.md) is deprecated. Existing standalone
-apps run independently of Studio; publishing here does not update them.
+## Find the task you need
+
+| I want to… | Start here |
+| --- | --- |
+| Build my first assistant | [First-AskLit walkthrough](#build-and-publish-your-first-asklit) |
+| Upload or replace reference documents | [Sources and knowledge bases](studio-sources.md#add-source-documents) |
+| Write instructions or offer multiple topics | [Prompts and profiles](studio-sources.md#write-instructions) |
+| Test answers and compare models | [Evaluation guide](studio-evaluation.md) |
+| Enable a natural spoken conversation | [Voice guide](studio-voice.md) |
+| Let participants attach their own files | [Visitor uploads](#visitor-uploads-and-voice) |
+| Build a client simulation or teaching exercise | [Simulation settings](#run-a-simulation) |
+| Share a link, restrict access, or list an assistant | [Publishing and access](studio-publishing.md) |
+| Update or roll back a published assistant | [Versions and rollback](studio-publishing.md#update-or-roll-back-a-publication) |
+| Copy an assistant or move work to another workspace | [Export and reuse](studio-publishing.md#export-copy-and-reuse-an-asklit) |
+| Collaborate or hand off ownership | [Collaboration](studio-publishing.md#collaborate-and-transfer-ownership) |
+| Fix an error or unexpected behavior | [Troubleshooting](studio-troubleshooting.md) |
+| Manage accounts, organization settings, or budgets | [Administration](studio-administration.md) |
+| Run Studio on my own computer or server | [Deployment](studio-deployment.md) |
 
 ## Sign in and obtain hosting approval
 
-During the open-registration trial through December 2026, choose **Create account**
-on the sign-in page to create a local account and workspace without approval or a
-hosting fee. A configured Google sign-in also works where the provider permits it.
-The trial is scheduled to end January 1, 2027 at 00:00 UTC unless extended.
+Open Studio and use the email/password form or an available Google or Microsoft
+button. The sign-in page shows whether registration is open or requires hosting
+approval. Follow that page's current instructions; registration, provider
+availability, and usage allowances vary by installation. For Suffolk hosting
+questions, contact [litlab@suffolk.edu](mailto:litlab@suffolk.edu).
 
-Outside an open-registration period, hosting on `suffolklitlab.org` requires
-approval and a small fee to recover hosting and AI usage costs. Email [litlab@suffolk.edu](mailto:litlab@suffolk.edu) with your
-account email, school or organization, and intended use. The Lab arranges pricing
-and usage allowances; Studio does not currently collect payments or enforce a
-professor seat count.
+If you received an invitation, open the link and sign in with the matching account.
+Invitations are single-use and expire after seven days. Invitations from a service
+administrator can include hosting approval; workspace invitations do not. Using the
+same email with different sign-in methods does not merge accounts automatically. See
+[account help](studio-troubleshooting.md#accounts-and-workspaces) if your work seems
+missing.
 
-Use the email/password form for a local Studio account, or an available Google or
-Microsoft sign-in button. OAuth buttons depend on the deployment's configuration.
-A local account does not require either provider. Using the same email with
-multiple login methods does not automatically merge accounts.
-
-An invitation from a service administrator can create your account in a specific
-organization **with hosting approval included**. Follow the invitation, use the
-specified email, and create a local password or use a configured sign-in provider.
-Invitations expire after seven days and can be used once. If you already have a
-local account, sign in; local accounts are managed by one organization, so ask the
-Lab if an invitation targets a different school.
+On **Your AskLits**, use **Workspace** to choose the organization that should own
+new work. Your role determines which assistants and settings you can manage.
+Members normally edit their own AskLits; organization administrators can manage
+all AskLits in their organization. **Admin** is a separate service-operator role.
 
 ## Build and publish your first AskLit
 
-This walkthrough builds a **Haiku helper** with no source documents. You can
-adapt the same steps to a tutor, simulation, or document-based assistant. The
-screenshots show a local demonstration of Studio; its sign-in form and model list
-can differ from the hosted service. The example is published only locally.
+This example creates a **Haiku helper**. It needs no documents, so you can learn
+the workflow before managing sources. For a document-based assistant, use an
+approved source packet and questions that packet answers.
 
 ### 1. Sign in and create the app
 
-1. Open [asklit.suffolklitlab.org](https://asklit.suffolklitlab.org).
-   Sign in, create an account if registration is open, or follow an invitation.
-   If hosting approval is required, follow the instructions above.
-2. On **Your AskLits**, choose the organization that should own the app.
-3. Choose **New AskLit**, enter `Haiku helper`, and select **Create AskLit**.
-   Studio opens the editor on **Knowledge bases**.
+1. Sign in and select the intended workspace.
+2. Choose **New AskLit**, enter `Haiku helper`, and choose **Create AskLit**.
+3. Studio opens the editor. The five tabs are **Knowledge bases**, **Instructions**,
+   **Preview**, **Evaluate**, and **Settings**.
 
-![The New AskLit dialog with Haiku helper entered as the name.](../assets/asklit/studio/02-create.png)
+![Creating a Haiku helper in Studio.](../assets/asklit/studio/02-create.png)
+
+The screenshots are examples; labels and available models can vary by release.
+Watch the on-screen save status. **Save** updates your draft without publishing it.
 
 ### 2. Add reference materials if needed
 
-For this example, leave **Knowledge bases** empty: a poetry exercise does not
-need a source packet. For a source-based assistant:
+Leave **Knowledge bases** empty for the haiku example. For source-based work:
 
-1. On **Knowledge bases**, choose a PDF, Word, text, Markdown, or HTML file
-   (up to 10 MB per file), then choose **Upload**.
-2. Wait for the document to be ready before testing. Check for errors and replace
-   files whose text cannot be extracted. Upload additional documents as needed.
-3. Expand **Knowledge bases** to choose or name a separate source collection.
-   In **Instructions → Prompt settings**, connect the prompt to that collection;
-   leave **Connected filenames** blank to use all its documents, or list specific
-   filenames one per line.
+1. Choose a PDF, DOCX, text, Markdown, or HTML file, then **Upload**.
+2. Wait for **Ready**. Expand **Activity** to inspect preparation failures.
+3. In **Instructions → Prompt settings**, select the matching knowledge-base
+   name. Leave **Connected filenames** empty to use that collection's documents.
 
-![Knowledge bases tab with document uploader and knowledge base controls.](../assets/asklit/studio/03-knowledge.png)
+![Uploading documents and naming a knowledge base.](../assets/asklit/studio/03-knowledge.png)
 
-Use materials you have permission to share. An assistant can disclose content
-from its sources in its answers, even when citations are hidden. An empty or
-irrelevant collection does not prevent a model from answering from its general
-knowledge, so test missing-information cases carefully.
+Files can be up to 10 MB each. Uploading lets Studio search your documents during
+chat. It never retrains the model, and answers can still stray outside your sources.
+Follow the [source preparation and replacement procedures](studio-sources.md).
 
 ### 3. Write instructions
 
-1. Choose **Instructions** and enter this in the instructions box:
+Open **Instructions** and enter:
 
-   ```text
-   You write short haiku in English.
+```text
+You write short haiku in English.
+When the user gives you a topic, write exactly three lines about it.
+Aim for a 5-7-5 syllable pattern. Do not add a title or explanation.
+Use simple, concrete images. If no topic is given, ask for one.
+```
 
-   When the user gives you a topic, write exactly three lines about it.
-   Aim for a 5-7-5 syllable pattern. Do not add a title or explanation.
-   ```
+Under **Conversation starters**, add `Write a haiku about a rainy courthouse.`
+Choose **Save**. Starters give participants a clickable first message; they do not
+instruct the model.
 
-2. Expand **Conversation starters** and add `Write a haiku about a rainy courthouse.`
-3. Choose **Save**. For other tasks, specify the role, audience, desired response,
-   trusted sources, and what to do when the answer is missing. Use **Add prompt**
-   if you need another profile, and configure its source under **Prompt settings**.
-
-![Instructions tab with a haiku prompt and conversation starter.](../assets/asklit/studio/04-instructions.png)
+For other tasks, describe the role, audience, source rules, response format, and
+what the assistant should do when information is missing. See
+[prompt examples and multiple topics](studio-sources.md#write-instructions).
 
 ### 4. Choose a model and voice settings
 
-Choose **Settings**. Set the **Title**, **Gallery description**, and **Opening
-message** to help visitors understand the app. Add **Student instructions** if
-participants need a briefing before chat; it is separate from the opening message.
+In **Settings**, set the **Title**, **Gallery description**, and **Opening message**.
+For this example, an opening might be `Give me a topic and I will write a haiku.`
+Choose a **Model** from the supplied list. Your Studio installation controls which
+models appear, and preview, evaluation, and public chat all use model resources.
 
-![Settings showing the participant voice controls.](../assets/asklit/studio/07-settings-voice.png)
+To offer speech, leave **Voice for participants → Enable voice** checked and
+choose **Browser** for an initial test. All voice modes use the same automatic
+voice controls. Browser voice still uses the selected text model to compose the
+answer. See [voice modes and setup](studio-voice.md) before selecting a paid speech
+pipeline or voice-to-voice model.
 
-Under **Voice for participants**, decide whether to leave **Offer voice (dictation
-and read-aloud)** checked. Voice is optional for participants and browser voice is
-on by default. It can make an exercise more accessible or conversational, but
-microphone permission, device support, recognition accuracy, and the participant's
-surroundings affect the experience. Test with the devices and languages your
-participants use, and provide a text alternative.
-
-Choose **Browser (free)** for transcription and read-aloud to avoid paid speech
-charges. Browser speech may still be processed by the browser vendor. A paid
-speech service requires a configured provider and organization administrator
-enablement; it uses the organization's budget in addition to normal model calls.
-The hosted Suffolk monthly-budget configuration currently disables paid speech.
-When available, you can choose transcription and read-aloud separately and set
-a voice persona. Browser voice selection depends on the participant's device.
-Participants cannot change the author's provider choices. Save and publish voice
-changes before participants see them. Review the hosted [privacy policy](https://asklit.suffolklitlab.org/privacy).
-
-![Settings showing the opening message and model selector.](../assets/asklit/studio/08-settings-model.png)
-
-Under **Model**, choose from the models available to your organization. Start
-with a smaller, lower-cost model for a simple task, and compare it with a more
-capable model when the task requires nuanced instructions, reliable source use,
-or complex reasoning. More capable models can cost more or respond more slowly;
-a larger model is not automatically more accurate. Availability and pricing can
-change, so check with your organization or the Lab. Preview and evaluation calls,
-as well as visitor conversations, consume model usage. Compare models on the
-same representative questions, including hard and unanswerable cases, before
-selecting the least costly option that performs adequately. Model choice does not
-replace human review or guarantee correct legal information.
-
-Choose **Save** after changing these settings.
+Choose **Save**. Skip **Student instructions** for this example; use that field in
+exercises to brief participants above the chat screen rather than to instruct the
+model.
 
 ### 5. Preview and evaluate
 
-1. Select **Preview**, enter `Write a haiku about a rainy courthouse.`, and send it.
-   Check whether the response follows the instructions. Try a different topic and
-   a request outside the app's scope; revise the instructions and save as needed.
-2. If using documents, ask a question answered by a source and one not answered
-   by it. Check the response and the displayed sources; a citation is not proof
-   that the answer is correct.
-3. Select **Evaluate**, choose **Add question**, and enter a representative test
-   and an expected answer or rule. Add more cases, select the prompts, knowledge
-   bases, and models to compare, and choose **Run evaluation**. Review failures
-   and the displayed call count; rubric judges can add model calls.
+1. Open **Preview** and ask for a haiku about a rainy courthouse.
+2. Check its format, topic, and tone. Try another topic and an unrelated request.
+3. Edit the instructions, save, and use **New conversation** to test from a clean
+   slate. Earlier messages in a conversation can influence later answers.
+4. Open **Evaluate** and add representative questions. For the haiku example,
+   use an expected rule such as `llm-rubric:Responds with exactly three lines of
+   poetry about the requested topic, without a title or explanation.`
+5. Select one prompt, knowledge-base choice, and model, then **Run evaluation**.
+   Read individual answers alongside the pass rate.
 
-Include direct source questions, paraphrases, edge cases, missing information,
-and requests outside the assistant's scope. For a simple check, use an expected
-answer such as `icontains:violet` for a test whose source specifies that color;
-under **Grading & retrieval**, add shared
-rubric rules when a rigid text match is insufficient. An AI judge can also make
-mistakes, so review individual answers and sources. A passing test measures only
-the cases and rules you selected; it is not a guarantee of accuracy.
-
-![Preview tab with the message composer and voice controls.](../assets/asklit/studio/05-preview.png)
-
-![Evaluate tab with a sample test question and run settings.](../assets/asklit/studio/06-evaluate.png)
+Rubric grading uses another model call and can make mistakes, so review answers
+yourself—especially syllable counts. The [evaluation guide](studio-evaluation.md)
+covers text checks, CSV imports, generated questions, comparisons, and results.
 
 ### 6. Set access and publish
 
-1. Return to **Settings → Sharing**. Choose **Public**, **Unlisted**, **Shared
-   password**, or **Organization sign-in** based on who should use the app.
-   Unlisted links can be opened by anyone who has them. Public gallery listing
-   also requires the organization gallery to be enabled.
-2. Check the **AskLit link** URL name and select **Save access & link**. For a
-   shared password, add an enabled password in the controls that appear. Share
-   the password separately with intended participants.
-3. Review your instructions, sources, model, voice, and access choice. Choose
-   **Publish** at the top of the editor and confirm. Studio saves the draft and
-   creates a published version.
-4. Under **Settings → Sharing**, choose **Open AskLit** to test the published
-   experience, ideally in a private browser window or as an intended participant.
-   Use **Copy link** to share it after checking access and a representative chat.
-   For organization access, test with an authorized account.
+1. Open **Settings → Sharing**. Choose an access mode and a URL name, then
+   **Save access & link**. Use **Unlisted** for a first test you want to keep out
+   of the gallery; anyone with the link can still open it.
+2. Select **Publish** at the top of the editor and confirm.
+3. Select **Open AskLit** beside Publish or in Sharing. Test in a private browser
+   window so you see what a visitor sees instead of your signed-in author view.
+4. Start a fresh conversation, check the opening, try a question, and test voice
+   if enabled. Use **Copy link** when ready to share.
 
-![Sharing settings with access mode, link, and publication controls.](../assets/asklit/studio/09-sharing.png)
+Read the [publishing checklist](studio-publishing.md#publish-and-check-the-participant-experience)
+before using an assistant with a class or the public.
 
-![Sharing settings showing a published assistant and its link.](../assets/asklit/studio/10-published.png)
+## Where each kind of content belongs
 
-After editing the content, **Save** and **Publish** again to give new
-conversations the updated version. Access and link changes use **Save access &
-link** and take effect separately. See [Drafts, publication, and updates](#drafts-publication-and-updates)
-and [Access, links, and galleries](#access-links-and-galleries) below.
-
-Ordinary members can edit their own AskLits. Organization administrators can
-manage all AskLits in their organization. Owners also manage administrator and
-owner roles. Platform **Admin** access manages the service, approvals, and schools;
-it does not automatically make an operator a member of every school.
+| Field | Purpose | Who sees or uses it |
+| --- | --- | --- |
+| Instructions | Direct the assistant's behavior | Sent to the model; keep secrets out |
+| Knowledge base | Supply reference passages | Searched for the model; participants may see excerpts |
+| Conversation starters | Suggest first questions | Participants can choose them |
+| Opening message | Welcome participants and invite the first turn | Appears in chat; read aloud when starting voice where supported |
+| Student instructions | Explain the exercise and participant's role | Appears above participant chat |
+| Instructor notes | Keep a teaching key or debrief notes | Authorized authors, or instructors with a separate sharing password |
+| Instructions for uploaded files | Explain how to use participant attachments | Guides how the assistant handles participant attachments |
+| Expected answers and rubrics | Grade test responses | Grades evaluation runs only; ignored in participant chat |
 
 ## Drafts, publication, and updates
 
-**Save** changes the draft. **Publish** creates a version for public users.
-Changing a draft does not silently change the published version. New conversations
-use the current published version; existing conversations can remain on the
-version they started with. If sensitive material was published accidentally,
-unpublish the assistant and contact the Lab rather than assuming a new publication
-removes every previous conversation or stored record.
+**Save** updates the draft. **Publish** snapshots the current configuration and
+ready source documents for participants. New conversations use the active
+publication, while existing conversations stay on the version they started with.
+Start a new conversation to test a new publication.
 
-**Settings → Sharing → Version history** provides publication history.
-**Unpublish** stops public access without deleting the saved draft. Archiving an
-organization also pauses all its hosted AskLits. A frontend that already refers
-to an AskLit ID continues to use that ID after you publish updates.
+Access mode and URL changes use **Save access & link** without republishing.
+Instructor notes and their sharing password update with **Save**, also without
+republishing. Organization policies and provider availability can change separately
+from an AskLit's draft.
+
+Use **Settings → Sharing → Version history → Activate this version** to restore
+an earlier publication. Activating an earlier version updates what participants see
+while leaving your editable draft unchanged. **Unpublish** pauses participant access
+and keeps your draft. See [version and access details](studio-publishing.md).
 
 ## Access, links, and galleries
 
-In **Settings → Sharing**, choose an access mode, then use **Save access & link**.
-These controls are separate from saving and publishing the content draft.
+Choose **Public** to make an assistant eligible for your organization's gallery
+(when the gallery is enabled), **Unlisted** for anyone with the link, **Shared
+password** for visitors with an enabled code, or **Organization sign-in** for
+authorized members or verified provider rules.
 
-| Access mode | Who can open the assistant | Gallery behavior |
-| --- | --- | --- |
-| Public | Anyone | Eligible for listing when the organization gallery is enabled |
-| Unlisted | Anyone with its link or ID | Not listed |
-| Shared password | Visitors with an enabled per-AskLit password/code | Not listed |
-| Organization sign-in | Authorized organization members or matching verified provider rules | Not listed |
+An AskLit link combines an organization prefix and an assistant URL name. You
+edit the assistant part in Sharing; an administrator manages the organization
+prefix. You can change the display title without changing the URL. Use
+[the access comparison](studio-publishing.md#choose-who-can-use-the-asklit) to
+pick the right mode and test it before sharing.
 
-**Unlisted is not private.** Use it for a public CFO assistant that should appear
-only in CFO's own navigation. Use password or organization access when visitors
-must be restricted. Shared passwords have no visitor usernames; you can create
-multiple entries and disable them separately.
-
-A stable link looks like `https://asklit.suffolklitlab.org/lit/housing-help`.
-The organization controls `/lit/`; the author edits only `housing-help` in the
-AskLit link field. URL names use lowercase letters, numbers, and dashes. Changing
-the display name later need not change the established link.
-
-Organization owners/admins configure the gallery in **Workspace → Members &
-settings → Gallery, links & sign-in**. A saved draft alone does not appear:
-the AskLit must be published, set to Public, and belong to an active organization
-whose gallery is enabled. There is no intentional waiting period for listing.
-
-For another frontend, use **Settings → Sharing → Integration → Copy bot ID**.
-See [Connect Court Forms Online](court-forms-online.md).
+For another website, use **Sharing → Integration → Copy bot ID** and follow
+[Connect Court Forms Online](court-forms-online.md). Publishing updates the
+connected backend service; you still edit the assistant in Studio.
 
 ## Run a simulation
 
-Use **Settings → Student instructions** for the student’s role, exercise goals,
-and preparation. This briefing can be up to 30,000 characters and appears above
-the chat. It is separate from the opening message. Save and Publish to make it
-visible to participants.
+Put the participant's role, preparation, and task in **Student instructions**.
+Put the simulated person's behavior and disclosure rules in **Instructions**.
+Put the fictional facts the model needs in a knowledge base. Keep the **Opening
+message** short and in character, and define the full role in **Instructions**.
 
-Uncheck **Show citations and reference excerpts to participants** when revealing
-the source packet would spoil the simulation. Hidden excerpts are omitted by the
-server, not merely concealed in the page. This setting does not guarantee that
-the model cannot quote or paraphrase reference material it receives: put material
-that the model must never see in Instructor notes instead of its knowledge base.
+For example, you can instruct a simulated client to answer only the question
+asked and disclose a fictional fact only after a relevant follow-up. Test both
+direct questions and attempts to push the client out of character. Keep answer
+keys that the model must never see in **Instructor notes**.
 
-New AskLits retrieve at most three passages by default. Under **More settings**,
-change **Maximum reference passages** when an exercise needs more context.
-The maximum is a ceiling, not a quota: weak or duplicate matches are filtered.
-Existing AskLits keep their saved limit. Visible references appear together under
-**Sources**; they are retrieved passages, not a guarantee of which passages the
-model relied on. Fewer passages reduce prompt size without an extra AI call,
-but model generation and first-use embedding initialization also affect latency.
+Uncheck **Show citations and reference excerpts to participants** if excerpts
+would spoil the exercise. Unchecking it hides excerpts from participants, though
+the model can still paraphrase material from its retrieved passages. Authors and
+evaluation reviewers still see sources.
 
 ### Instructor notes
 
-Under **Settings → Instructor notes**, enter teaching notes, assessment criteria,
-or information that students should not see. These notes stay separate from
-student instructions, published configuration, and the model's context. They are
-not included in workspace downloads or Streamlit exports.
+1. Open **Settings → Instructor notes** and enter the teaching key or debrief.
+2. For author-only access, leave instructor sharing off.
+3. To share with other instructors without Studio access, enable **Let instructors
+   view these notes with a separate password** and set a password of at least
+   12 characters. Choose **Save**.
+4. Instructors open **Instructor notes** on the published chat page and enter
+   that password. This is separate from the participant access password.
 
-By default, only the author and authorized Studio collaborators can read them.
-To share with instructors without Studio access, enable **Let instructors view
-these notes with a separate password** and set a password of at least 12
-characters. Instructors open **Instructor notes** on the chat page and enter that
-password. Save applies note/password changes immediately, independently of
-publishing the exercise. Leave the password field blank to retain it; uncheck
-sharing to turn password access off.
-
-The server checks the password before sending notes. Changing the password or
-disabling sharing blocks subsequent requests, but cannot recall text someone has
-already read or copied. A shared password can be passed to students; reserve
-highly sensitive material for a system appropriate to that information.
+Leave the password field blank to keep the existing password. Enter a new one to
+rotate access, or turn sharing off to block future password access. Changing the
+password or unpublishing cannot remove copies a reader already saved. Studio never
+sends instructor notes to the model or includes them in workspace or Streamlit
+exports. See also [teaching clinical skills](teaching-clinical-skills.md).
 
 ## Visitor uploads and voice
 
-In **Settings → File uploads**, enable chat attachments and optionally provide
-instructions for interpreting them. Publish those changes. Visitors use the
-paperclip control. Limits are three files, 5 MB each, 40 PDF pages, and 30,000
-extracted characters per conversation. Supported converters and rejection rules
-are enforced on the backend. Visitor attachments belong to that conversation;
-they do not become the assistant's permanent knowledge base.
+To let participants ask about their own documents, enable **Settings → File
+uploads → Allow files in chat**. Add **Instructions for uploaded files**, such as
+`Summarize the uploaded notice and identify dates stated in it. Do not invent a
+deadline when none is stated.` Save and publish, then test with a sample file.
 
-Browser speech input/output is the baseline voice option, subject to browser
-support and microphone permission. In hands-free mode, the assistant can listen,
-send a completed utterance, speak the answer, and listen again until stopped or
-a session limit is reached. Browser speech recognition may use the browser
-vendor's services; it is not a promise of offline processing.
+Participants use the paperclip while typing. Attachments stay inside that single
+conversation and never enter the knowledge base. Limits are three files, 5 MB per
+file, 40 PDF pages, and 30,000 extracted characters per conversation. Formats
+include PDF, DOCX, PPTX, XLSX, ODT, text, Markdown, CSV, and HTML. Studio rejects
+unreadable or unsupported files. Keep example files nonconfidential and check the
+service's privacy information before collecting data.
 
-Organization administrators can allow paid speech only when the deployment has
-configured a suitable provider. The Suffolk monthly-budget configuration currently
-disables paid speech; browser voice remains available. AI answers still incur
-normal model usage even when speech itself is browser-based.
-
-Public chat identifies the organization and AskLit ID and explains that AI can
-make mistakes. Do not ask visitors to provide passwords, bank account numbers,
-or identifying numbers. Consult the hosted [privacy policy](https://asklit.suffolklitlab.org/privacy)
-and [terms](https://asklit.suffolklitlab.org/terms).
+During voice chat, the voice panel replaces the text box and paperclip. Use
+**Switch to typing** to attach a file or send typed messages. Voice sends spoken
+turns automatically and keeps a visible conversation transcript; participants cannot
+edit a spoken turn before it sends. See
+[participant voice controls](studio-voice.md#use-a-voice-conversation).
 
 ## Export and recovery
 
-**Settings → Export** offers a workspace download and a Streamlit app export.
-An export is a separate artifact: deploying it does not keep it synchronized with
-Studio. Keep source documents and credentials according to your institution's
-policies. Workspace import is intended for an empty AskLit and does not import
-server credentials or execute uploaded application code.
+Use **Settings → Export → Download workspace** to save reusable prompt and test
+settings. This export omits uploaded source files, user accounts, conversation
+history, and instructor notes, so keep separate backups of your source files.
+Import into an empty AskLit, reupload the sources, and review all hosted settings
+before publishing. [Export and reuse](studio-publishing.md#export-copy-and-reuse-an-asklit)
+explains what carries over and what to configure again.
 
-For account, quota, or organization issues, see
-[Administer hosted AskLITs](studio-administration.md).
-
-For a short follow-up with no strong standalone match, retrieval keeps the best passage for continuity. Citation hiding applies to participant responses; authors and evaluation judges retain access to reference passages.
+Keep original copies of your source files in case you remove one by mistake, and
+use publication history to recover from an unwanted update. Archiving an AskLit
+has no restore button in the editor. Use **Unpublish** for a temporary pause and
+consult [troubleshooting](studio-troubleshooting.md) for recovery options.
