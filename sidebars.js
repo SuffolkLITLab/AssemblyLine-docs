@@ -161,6 +161,11 @@ module.exports = {
             items: [
                 'asklits/asklits_overview',
                 'asklits/studio',
+                'asklits/studio-sources',
+                'asklits/studio-evaluation',
+                'asklits/studio-voice',
+                'asklits/studio-publishing',
+                'asklits/studio-troubleshooting',
                 'asklits/studio-administration',
                 'asklits/court-forms-online',
                 'asklits/studio-deployment',

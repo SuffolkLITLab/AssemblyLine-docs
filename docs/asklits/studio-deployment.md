@@ -14,17 +14,43 @@ worker for indexing, evaluations, exports, and deletion cleanup. A Next.js clien
 such as CFO can remain a static export. The [deprecated Streamlit workflow](streamlit.md) remains
 independent.
 
-These instructions describe the implementation and Suffolk deployment. The
-repository's [hosted deployment guide](https://github.com/SuffolkLITLab/asklit/blob/main/docs/hosted-deployment.md),
-[Supabase guide](https://github.com/SuffolkLITLab/asklit/blob/main/docs/supabase-deployment.md),
-and [Fly runbook](https://github.com/SuffolkLITLab/asklit/blob/main/docs/fly-hosted-deployment.md)
-contain the detailed configuration reference. Treat old verification counts in
-those guides as historical evidence, not the current deployment status.
+For configuration details, see:
+
+- [Hosted deployment guide](https://github.com/SuffolkLITLab/asklit/blob/main/docs/hosted-deployment.md)
+- [Supabase guide](https://github.com/SuffolkLITLab/asklit/blob/main/docs/supabase-deployment.md)
+- [Fly runbook](https://github.com/SuffolkLITLab/asklit/blob/main/docs/fly-hosted-deployment.md)
+
+Verification counts in those guides record earlier test runs; check the latest
+run for current results.
 
 ## Fast local development
 
-From the AskLit repository, use a Python virtual environment and install
-`requirements-hosted.txt`. For a fresh local configuration:
+From the AskLit repository, start local development with:
+
+```sh
+./run_all.sh
+```
+
+The script:
+
+1. Creates a project-local `.venv`.
+2. Installs dependencies when needed.
+3. Uses your existing `.env.hosted` or copies the development example.
+4. Migrates the database.
+5. Starts the API with auto-reload and the background worker.
+
+It displays “AskLit is ready” after checking the database connection. Open
+`http://localhost:8000`. Ctrl+C stops both processes. The first dependency
+installation can take several minutes. You need Python 3 and either `uv` or
+Python's `venv`/`pip` support.
+
+Add a model API key to `.env.hosted` to use chat. Restart the script after changing
+that file or worker code. Refresh the browser after JavaScript or CSS edits.
+If port 8000 is occupied, stop the existing server before running the script.
+Keep `.env.hosted` and local database files out of version control.
+
+For manual startup from the AskLit repository, create a Python virtual environment,
+install `requirements-hosted.txt`, and run:
 
 ```sh
 cp -n .env.hosted.dev.example .env.hosted
@@ -40,12 +66,12 @@ python -m asklit.hosted.worker
 
 Open `http://localhost:8000`. Development credentials default to
 `dev@asklit.local` / `asklit`; override them with `ASKLIT_DEV_USERNAME` and
-`ASKLIT_DEV_PASSWORD`. `cp -n` preserves an existing `.env.hosted`, so inspect
-existing configuration before expecting these defaults.
+`ASKLIT_DEV_PASSWORD`. `cp -n` preserves an existing `.env.hosted`, so check
+that file if these credentials do not work.
 
 Development mode supports SQLite at `sqlite:///hosted-data/hosted.sqlite3`, one
 API process, and one worker. It is restricted to loopback deployment. Editing
-and saving do not need a provider key; actual chat/evaluation needs a configured
+and saving do not need a provider key. Chat and evaluation need a configured
 provider. Automated hosted tests use fake model responses and do not charge an
 AI account. Never enable development login on the public service.
 
@@ -81,7 +107,7 @@ python -m asklit.hosted create-local-admin \
   --slug example-law
 ```
 
-The command prompts for a password rather than putting it in shell history.
+The command prompts for a password without recording it in shell history.
 This creates a local organization owner with hosting approval. Sign in using the
 local email/password form and complete any password-change requirement.
 
@@ -93,10 +119,9 @@ account, and explicitly grant it:
 python -m asklit.hosted set-operator --user-id VERIFIED_USER_ID
 ```
 
-Run this against the deployment database, not a disposable SQLite file. There is
-no public bootstrap endpoint. Do not create another bootstrap account simply to
-reset an existing password. Existing organization administrators can manage local
-accounts when that feature is enabled; the CLI also provides
+Run this command against the deployment database. There is no public bootstrap endpoint. Avoid creating another bootstrap
+account just to reset an existing password. Existing organization administrators
+can manage local accounts when that feature is enabled; the CLI also provides
 `enable-local-accounts --organization-id ORGANIZATION_ID` for initial setup.
 
 ## Registration policy
@@ -120,10 +145,10 @@ does not. Keep private deployment configuration files in sync with these setting
 
 Open registration enables a local **Create account** form, changes the approval
 and fee messaging, and hides hosting-approval controls and status labels in Admin.
-It does not grant permanent approval, verify local email addresses, bypass school
-membership, or disable spending limits. Existing explicit approvals survive
-policy changes. Trial accounts need approval after the trial ends; saved work is
-preserved, but unapproved authors' model calls and editing are blocked.
+School membership requirements and spending limits still apply. Local email
+addresses remain unverified. Open registration does not grant permanent hosting
+approval or remove existing approvals. After the trial ends, trial accounts keep
+their saved work, but authors need an operator’s approval to edit or make model calls.
 
 ## Supabase and private storage
 
@@ -137,17 +162,17 @@ SUPABASE_STORAGE_BUCKET=asklit-private
 SUPABASE_SERVICE_ROLE_KEY=SERVER_ONLY_SECRET
 ```
 
-Use the actual connection string from your project rather than the placeholders.
-The adapter disables prepared statements for transaction pooling. Create a
-**private** bucket, with file-size limits sufficient for export ZIPs. Original
-documents and exports must be shared by API and workers; separate machine-local
-upload directories are not suitable for a multi-machine deployment.
+Replace the placeholders with your project's actual values. The adapter disables
+prepared statements for transaction pooling. Create a **private** bucket with
+file-size limits large enough for export ZIPs. The API and workers must share
+original documents and exports, so use shared storage instead of machine-local
+upload directories in multi-machine deployments.
 
 Run `python -m asklit.hosted init-db` for each release before new code serves
 requests. Migrations protect `hosted_*` tables with RLS and revoke browser-role
 access. Supabase Auth is not required; Studio handles its own account sessions
-and OAuth. Neither Supabase service credentials nor direct database access belongs
-in the static frontend.
+and OAuth. Keep Supabase service credentials and direct database access out of
+the static frontend.
 
 Back up database records and private objects together. Transcript expiration does
 not delete permanent knowledge-base files. Permanent organization deletion queues
@@ -159,8 +184,8 @@ retention and access policy.
 
 Use `https://asklit.suffolklitlab.org` as the Suffolk Studio and API origin.
 `ASKLIT_BASE_URL` must match the external HTTPS origin. Configure DNS and a valid
-certificate at the hosting/proxy layer; enabling Cloudflare proxying does not
-substitute for a working origin configuration. The static client also uses HTTPS.
+certificate at the hosting/proxy layer; Cloudflare proxying still requires a
+working origin configuration. The static client also uses HTTPS.
 
 Register provider callback URIs exactly:
 
@@ -173,13 +198,13 @@ Google uses `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`; Microsoft uses
 `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`, and the configured
 `MICROSOFT_TENANT`. Keep credentials server-side. For Google's consent screen,
 configure the application homepage, the hosted `/privacy` and `/terms` URLs, and
-the required domain verification. A client in Testing is not generally available
-just because its callback works for listed test users. Confirm provider
-publication and permitted account types separately before announcing SSO.
+the required domain verification. Confirm the provider
+publication status and permitted account types before announcing SSO. Test sign-in
+with the account types you plan to support.
 
 For a static CFO origin, configure `ASKLIT_CORS_ORIGINS` as described in the
-[CFO integration guide](court-forms-online.md). Provider callback URIs return to
-the Python backend, not to CFO's static page. Keep proxy logs from recording
+[CFO integration guide](court-forms-online.md). Provider callbacks return to
+the Python backend rather than CFO's static page. Keep proxy logs from recording
 cookies, authorization headers, callback query strings, or chat bodies.
 
 ## Suffolk deployment and model configuration
@@ -209,8 +234,8 @@ The application reserves spending before calls, and retains unknown-cost
 reservations conservatively. Separate AWS budget alerts go to
 `litlab@suffolk.edu`; the configured budget action can deny invocation for the
 runtime IAM identity. Review the [cost and error guide](studio-administration.md#monitor-requests-and-cost)
-before changing either control. These controls do not constitute a guaranteed
-cap on every cloud invoice.
+before changing either control. Neither control guarantees a hard cap on cloud
+invoices.
 
 ## Release verification and troubleshooting
 
@@ -224,14 +249,20 @@ Use a disposable PostgreSQL database with `ASKLIT_TEST_DATABASE_URL` to exercise
 PostgreSQL transaction behavior. Tests create isolated schemas; do not point a
 test harness at production. Optional live integration checks have separate setup.
 
-After deploying, check `/health`, sign in, open Admin, and verify an existing
-organization's member and usage views. With synthetic data, test creating an
-AskLit, indexing a document, previewing, publishing, and opening it through CFO.
-For a real model smoke test, choose `tiny` and one short query; most regressions
-should use the fake-provider tests instead.
+After deploying:
+
+1. Check `/health`.
+2. Sign in and open Admin.
+3. Verify an existing organization's member and usage views.
+4. Create an AskLit with synthetic data.
+5. Upload a document and check that indexing completes.
+6. Preview the AskLit.
+7. Publish it and open it through CFO.
+
+For a real model smoke test, choose `tiny` and one short query; rely on the
+fake-provider suite for routine regression checks.
 
 If indexing or evaluations remain queued, check the worker before changing model
-settings. If migrations fail, fix the release rather than serving new code against
-an old schema. If a frontend chat fails, distinguish unavailable publication,
+settings. If migrations fail, fix them before starting the new release. If a frontend chat fails, distinguish unavailable publication,
 CORS/HTTPS, authentication, and billing errors using their response codes. Avoid
 logging credentials or real conversation content while diagnosing the issue.
