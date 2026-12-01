@@ -30,8 +30,8 @@ listing it in the gallery. Because anyone with the link can forward it, choose
 
 1. Select **Shared password** and save access settings.
 2. Enter a **Label**, such as `Evening class`, and a **Password or code**.
-3. Select **Add password**. Codes need at least four characters; use a longer,
-   less guessable value when restricting access matters.
+3. Select **Add password**. Codes need at least four characters. Longer
+   codes are harder to guess.
 4. Share the link and code with the intended audience.
 5. Disable the relevant entry to revoke that code's access.
 
@@ -85,8 +85,8 @@ assistant does not appear.
 8. Share the link after those checks.
 
 Participants can use **Save transcript as PDF** to download the conversation
-from their browser. Tell participants whether your exercise expects them to keep or submit a
-transcript.
+from their browser. Tell participants if they need to keep or submit a transcript
+for the exercise.
 
 ## Update or roll back a publication
 
@@ -110,7 +110,7 @@ see and leaves your editable draft untouched. Publishing that draft again later
 creates a new version from the draft's current content.
 
 If you publish sensitive material by mistake, unpublish right away and contact the
-operator—rolling back cannot erase past conversations, saved copies, or backups.
+operator. Rolling back cannot erase past conversations, saved copies, or backups.
 
 ## Export, copy, and reuse an AskLit
 
@@ -122,7 +122,7 @@ display and retrieval settings.
 
 Keep your original source files alongside it: the export omits uploaded file
 contents, accounts, participant conversations, instructor notes, and provider
-credentials, and it does not serve as a full backup of hosted access controls,
+credentials. It also does not fully preserve hosted access controls,
 publication history, voice setup, or upload settings.
 
 ### Create a copy in another workspace

@@ -8,8 +8,7 @@ description: Build, test, publish, and maintain an AskLit with source documents,
 # AskLit builder guide
 
 Use [AskLit Studio](https://asklit.suffolklitlab.org) to build and publish a focused
-AI assistant without writing code. This guide covers creating your first
-assistant, sharing it, and updating it. The [older Streamlit workflow](streamlit.md)
+AI assistant without writing code. The [older Streamlit workflow](streamlit.md)
 runs separately.
 
 ## Find the task you need
@@ -46,15 +45,14 @@ same email with different sign-in methods does not merge accounts automatically.
 missing.
 
 On **Your AskLits**, use **Workspace** to choose the organization that should own
-new work. Your role determines which assistants and settings you can manage.
-Members normally edit their own AskLits; organization administrators can manage
+new work. Members normally edit their own AskLits; organization administrators can manage
 all AskLits in their organization. **Admin** is a separate service-operator role.
 
 ## Build and publish your first AskLit
 
 This example creates a **Haiku helper**. It does not need documents, so you can learn
-the workflow before managing sources. For a document-based assistant, use an
-approved source packet and questions that packet answers.
+the workflow before managing sources. For a document-based assistant, use documents you have reviewed and questions
+those documents answer.
 
 ### 1. Sign in and create the app
 
@@ -129,7 +127,7 @@ participants. Studio displays it above the chat.
    Read individual answers alongside the pass rate.
 
 Rubric grading uses another model call and can make mistakes, so review answers
-yourself—especially syllable counts. The [evaluation guide](studio-evaluation.md)
+yourself, especially syllable counts. The [evaluation guide](studio-evaluation.md)
 covers text checks, CSV imports, generated questions, comparisons, and results.
 
 ### 6. Set access and publish
@@ -163,7 +161,7 @@ before using an assistant with a class or the public.
 
 **Save** updates the draft. **Publish** saves a version of your settings and
 ready source documents for participants to use. New conversations use the active
-publication, while existing conversations stay on the version they started with.
+publication. Existing conversations stay on the version they started with.
 Start a new conversation to test a new publication.
 
 Access mode and URL changes use **Save access & link** without republishing.
@@ -172,8 +170,8 @@ republishing. Organization policies and provider availability can change separat
 from an AskLit's draft.
 
 Use **Settings → Sharing → Version history → Activate this version** to restore
-an earlier publication. Activating an earlier version updates what participants see
-while leaving your editable draft unchanged. **Unpublish** pauses participant access
+an earlier publication. This changes the version participants use. Your editable
+draft stays unchanged. **Unpublish** pauses participant access
 and keeps your draft. See [version and access details](studio-publishing.md).
 
 ## Access, links, and galleries

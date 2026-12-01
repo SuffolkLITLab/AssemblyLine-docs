@@ -65,8 +65,8 @@ Knowledge-base uploads and participant attachments have different limits. See
 | The opening sounds outdated | Save the intended opening, publish, clear its voice cache if needed, and test a fresh session. |
 | I want to type or attach a file | Choose **Switch to typing**. It ends voice and restores the composer and paperclip when uploads are enabled. |
 
-See [voice setup](studio-voice.md) for mode selection and funding. Test a full
-listen–reply–listen exchange in addition to checking the microphone.
+See [voice setup](studio-voice.md) to choose a mode and set up billing. Test that
+you can speak, hear a reply, and speak again.
 
 ## Publishing and access
 
@@ -74,7 +74,7 @@ listen–reply–listen exchange in addition to checking the microphone.
 | --- | --- |
 | Participants still see the old content | Save and publish the draft, then start a new conversation. Existing conversations stay on their starting publication. |
 | My AskLit is missing from the gallery | Confirm that it is published, Public, in an active organization, and that the organization's gallery is enabled. |
-| The URL is rejected | Use a unique name of 2–80 lowercase letters, numbers, and hyphens. Check the organization prefix with an administrator. |
+| The URL is rejected | Use a unique name of 2 to 80 lowercase letters, numbers, and hyphens. Check the organization prefix with an administrator. |
 | A participant cannot open a restricted link | Check the access mode, enabled password, membership, or verified organization sign-in rules. Test in a private browser window. |
 | Save reports a conflict | Copy unsaved text, reload the latest draft, and reapply changes. Avoid editing at the same time as a collaborator. |
 | Activating an old version did not change the editor | Activating an old version updates only what participants see; your editable draft stays unchanged. |
@@ -85,8 +85,9 @@ listen–reply–listen exchange in addition to checking the microphone.
 Send the administrator or operator the AskLit link or ID, the affected workspace,
 the action you tried, the time of the error, the visible message, and whether it
 happens in Preview or published chat. For voice, include the browser, device,
-voice mode, and stage where it stopped. Share a small nonconfidential example
-that reproduces the problem. Leave out passwords, API keys, and private transcripts.
+voice mode, and stage where it stopped. Share a short example that reproduces the
+problem and does not contain confidential information. Leave out passwords, API
+keys, and private transcripts.
 
 For the Suffolk service, contact [litlab@suffolk.edu](mailto:litlab@suffolk.edu).
 For self-hosted installations, see the [deployment guide](studio-deployment.md).

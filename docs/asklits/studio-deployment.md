@@ -14,12 +14,11 @@ worker for indexing, evaluations, exports, and deletion cleanup. A Next.js clien
 such as CFO can remain a static export. The [deprecated Streamlit workflow](streamlit.md) remains
 independent.
 
-These instructions describe the implementation and Suffolk deployment. The
-repository's [hosted deployment guide](https://github.com/SuffolkLITLab/asklit/blob/main/docs/hosted-deployment.md),
+For configuration details, see the repository's [hosted deployment guide](https://github.com/SuffolkLITLab/asklit/blob/main/docs/hosted-deployment.md),
 [Supabase guide](https://github.com/SuffolkLITLab/asklit/blob/main/docs/supabase-deployment.md),
-and [Fly runbook](https://github.com/SuffolkLITLab/asklit/blob/main/docs/fly-hosted-deployment.md)
-contain the detailed configuration reference. Old verification counts in those
-guides are historical records and may differ from current deployment status.
+and [Fly runbook](https://github.com/SuffolkLITLab/asklit/blob/main/docs/fly-hosted-deployment.md).
+Verification counts in those guides record earlier test runs; check the latest
+run for current results.
 
 ## Fast local development
 
@@ -64,7 +63,7 @@ that file if these credentials do not work.
 
 Development mode supports SQLite at `sqlite:///hosted-data/hosted.sqlite3`, one
 API process, and one worker. It is restricted to loopback deployment. Editing
-and saving do not need a provider key; actual chat/evaluation needs a configured
+and saving do not need a provider key. Chat and evaluation need a configured
 provider. Automated hosted tests use fake model responses and do not charge an
 AI account. Never enable development login on the public service.
 
@@ -100,7 +99,7 @@ python -m asklit.hosted create-local-admin \
   --slug example-law
 ```
 
-The command prompts for a password rather than putting it in shell history.
+The command prompts for a password without recording it in shell history.
 This creates a local organization owner with hosting approval. Sign in using the
 local email/password form and complete any password-change requirement.
 
@@ -112,8 +111,7 @@ account, and explicitly grant it:
 python -m asklit.hosted set-operator --user-id VERIFIED_USER_ID
 ```
 
-Run this command against the deployment database rather than a disposable SQLite
-file. There is no public bootstrap endpoint. Avoid creating another bootstrap
+Run this command against the deployment database. There is no public bootstrap endpoint. Avoid creating another bootstrap
 account just to reset an existing password. Existing organization administrators
 can manage local accounts when that feature is enabled; the CLI also provides
 `enable-local-accounts --organization-id ORGANIZATION_ID` for initial setup.
@@ -139,10 +137,10 @@ does not. Keep private deployment configuration files in sync with these setting
 
 Open registration enables a local **Create account** form, changes the approval
 and fee messaging, and hides hosting-approval controls and status labels in Admin.
-It does not grant permanent approval, verify local email addresses, bypass school
-membership, or disable spending limits. Existing explicit approvals survive policy changes. After the trial ends, trial
-accounts keep their saved work, while Studio blocks editing and model calls until
-an operator approves them.
+School membership requirements and spending limits still apply. Local email
+addresses remain unverified. Open registration does not grant permanent hosting
+approval or remove existing approvals. After the trial ends, trial accounts keep
+their saved work, but authors need an operator’s approval to edit or make model calls.
 
 ## Supabase and private storage
 
@@ -193,8 +191,8 @@ Google uses `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`; Microsoft uses
 `MICROSOFT_TENANT`. Keep credentials server-side. For Google's consent screen,
 configure the application homepage, the hosted `/privacy` and `/terms` URLs, and
 the required domain verification. Confirm the provider
-publication status and permitted account types before announcing SSO; a successful
-callback for one test user does not establish general availability.
+publication status and permitted account types before announcing SSO. Test sign-in
+with the account types you plan to support.
 
 For a static CFO origin, configure `ASKLIT_CORS_ORIGINS` as described in the
 [CFO integration guide](court-forms-online.md). Provider callbacks return to
@@ -250,7 +248,6 @@ For a real model smoke test, choose `tiny` and one short query; rely on the
 fake-provider suite for routine regression checks.
 
 If indexing or evaluations remain queued, check the worker before changing model
-settings. If migrations fail, fix the release rather than serving new code against
-an old schema. If a frontend chat fails, distinguish unavailable publication,
+settings. If migrations fail, fix them before starting the new release. If a frontend chat fails, distinguish unavailable publication,
 CORS/HTTPS, authentication, and billing errors using their response codes. Avoid
 logging credentials or real conversation content while diagnosing the issue.

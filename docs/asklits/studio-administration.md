@@ -29,13 +29,13 @@ invitations. Invitations created by school administrators do not grant
 service-wide hosting approval.
 
 Creating a school does not add you to it, so invite an owner to manage its
-AskLits. Each local account belongs to one school—avoid creating a second local
-account with the same email, and note that inviting a local account to another
-school will not move it automatically.
+AskLits. Each local account belongs to one school. Avoid creating a second local
+account with the same email. Inviting an existing local account to another school
+does not move it automatically.
 
-The member list and usage table support arrangements for a few professors at a
-school, but there is no enforced seat limit, billing subscription, or automatic
-invoice. Agree on fees and allowances separately.
+Use the member list and usage table to track access and usage for each school.
+Studio does not enforce seat limits, manage billing subscriptions, or send invoices.
+Agree on fees and allowances separately.
 
 ## Manage your workspace
 
@@ -94,15 +94,15 @@ creator-funded voice, where permitted. Follow the
 Studio hides saved credentials after you enter them, so keep a secure copy.
 Replacing or removing a key affects assistants that rely on it; test them after
 rotating keys. Because provider bills and application allowances can cover
-different usage, check each assistant's billing source rather than assuming a
-workspace allowance covers every voice call.
+different usage, check each assistant's billing source to see which allowance
+applies to its voice calls.
 
 ## Approve accounts and manage local logins
 
 Use **Admin → Hosting approvals** to search by name, email, or account ID and
 filter pending, approved, or deleted requests. Review requests before approving
-hosting. An OAuth login by itself does not authorize someone to incur hosted AI
-costs. Approving hosting is separate from assigning a school role.
+hosting. When hosting approval is required, it applies to users who sign in
+through OAuth too. Assigning a school role does not grant that approval.
 
 **Delete request** hides a pending request without deleting the account or its
 historical records; restore it later under **Deleted requests**. You cannot delete
@@ -155,7 +155,7 @@ Choose **Archive** on its row in **Admin → Organizations**. Archiving:
 
 Select **Archived organizations** to find it later, inspect its records, or
 **Restore** it. Restoring resumes access to published assistants. Canceled tasks
-need to be started again, and previously revoked chat access does not revive.
+need to be started again. Chat access that you previously revoked stays revoked.
 
 ## Delete an organization permanently
 
@@ -173,7 +173,7 @@ backup-retention policy.
 
 Deletion waits for active work to finish. Studio refuses deletion if the school
 manages a platform administrator's local login or a local login used by another
-school—resolve that account link with the operator first. Deleted organizations
+school. Resolve that account link with the operator first. Deleted organizations
 have no automatic transfer or recovery button.
 
 Anonymous monthly spending totals remain so deleting a school cannot reset the

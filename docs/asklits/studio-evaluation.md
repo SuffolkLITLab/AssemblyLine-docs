@@ -17,7 +17,7 @@ models, or retrieval settings.
 
 Select the prompt you want to test in **Instructions**, save, and open **Preview**. Ask a
 question, follow up, and inspect the answer and sources. Use **New conversation**
-when you want to remove earlier messages from the comparison. Changing profiles
+to test without earlier messages influencing the answer. Changing profiles
 also resets the preview conversation.
 
 Test how participants will actually use the assistant: try short and long questions,
@@ -37,17 +37,15 @@ Start with a small set:
 | --- | --- |
 | Direct source question | Finds and states a fact in the packet |
 | Paraphrase | Finds the same fact when the wording changes |
-| Missing information | Admits that the packet does not answer the question |
+| Missing information | Says when the packet does not answer the question |
 | Outside scope | Responds according to your scope instructions |
-| Conflicting facts | Identifies uncertainty instead of silently choosing |
+| Conflicting facts | Explains which facts conflict and what remains uncertain |
 | Role or format challenge | Keeps the intended role and response format |
 
 Studio supports up to 120 questions. Each test case runs as a single turn, so use
 **Preview** to test multi-turn interviews, interruptions, or voice timing.
 
 ## Choose an expected-answer check
-
-Choose a check that matches what you want the answer to do:
 
 | Expected field | What passes |
 | --- | --- |
@@ -93,7 +91,7 @@ separate file from the questions CSV).
 
 1. Upload and prepare source documents for a prompt.
 2. Open **Generate questions from knowledge bases**.
-3. Select the prompt, generation model, and 1–12 questions.
+3. Select the prompt, generation model, and 1 to 12 questions.
 4. Choose **Generate questions**.
 5. Review every question and expected answer, edit or remove unsuitable rows,
    then save.

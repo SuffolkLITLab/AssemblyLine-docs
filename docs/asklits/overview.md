@@ -8,7 +8,7 @@ description: What an AskLIT is, what it is for, and how a prompt, knowledge base
 
 # AskLIT basics
 
-An **AskLIT is a simple, focused AI application built to do one task well**.
+An AskLIT is an AI application for a specific task.
 You give it instructions and, if needed, a small collection of documents.
 People then use it through a chat screen.
 
@@ -23,8 +23,7 @@ projects only.
 
 ## How an AskLIT answers a message
 
-An AskLIT uses an existing AI model. Here is what happens when someone sends
-a message:
+An AskLIT uses an existing AI model to answer messages:
 
 1. A user asks a question or gives an instruction.
 2. AskLIT finds relevant passages in the documents you uploaded, if any.
@@ -83,8 +82,7 @@ explains how to turn those observations into repeatable tests.
 
 ### Goal
 
-Build an AskLIT called **Haiku helper** whose sole task is to turn a user’s topic
-into a three-line haiku.
+Build an AskLIT called **Haiku helper** that turns a user’s topic into a three-line haiku.
 
 ### Try three prompt versions
 
@@ -133,7 +131,7 @@ Choose the shortest prompt that reliably produces the format you want.
 
 :::tip
 
-**Turn prompt testing into an experiment.** Have students predict which prompt version will work best before testing. Keep the inputs, model, and evaluation criteria constant while changing only the prompt text.
+Have students predict which prompt version will work best before testing. Keep the inputs, model, and evaluation criteria constant while changing only the prompt text.
 
 :::
 
@@ -155,7 +153,7 @@ Read the words before you sign
 Ask what you don't know
 ```
 
-The wording will vary. Look for three lines on topic with no extra commentary.
+Your results may use different wording.
 
 The [builder guide](studio.md) walks through creating and publishing an assistant.
 
