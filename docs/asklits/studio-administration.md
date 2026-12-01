@@ -81,7 +81,7 @@ Operators can change this policy as described in
 
 ## Manage voice access and credentials
 
-Browser voice needs no paid-speech opt-in. For **STT–LLM–TTS**, use the workspace's
+Browser voice does not need paid-speech opt-in. For **STT–LLM–TTS**, use the workspace's
 **Voice** settings to allow paid transcription and read-aloud services and set
 the daily speech-request allowance. The operator must also configure supported
 providers. An exchange usually uses two speech requests plus a text-model call.

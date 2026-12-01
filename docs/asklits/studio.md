@@ -53,7 +53,7 @@ all AskLits in their organization. **Admin** is a separate service-operator role
 
 ## Build and publish your first AskLit
 
-This example creates a **Haiku helper**. It needs no documents, so you can learn
+This example creates a **Haiku helper**. It does not need documents, so you can learn
 the workflow before managing sources. For a document-based assistant, use an
 approved source packet and questions that packet answers.
 

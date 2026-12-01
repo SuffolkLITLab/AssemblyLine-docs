@@ -35,7 +35,7 @@ four-step workflow:
    the model.
 4. The model writes a response in the role and format you requested.
 
-The documents are optional. A haiku writer needs no knowledge base, while a
+The documents are optional. A haiku writer does not need a knowledge base, while a
 housing-rights helper usually does. In both cases, the **system prompt** keeps
 the app focused.
 
