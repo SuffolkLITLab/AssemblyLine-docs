@@ -201,9 +201,14 @@ Pen and paper works fine for flowcharts and wireframes, but there are plenty of 
 
 ### Development {#development}
 
-Once the decisionmaker has signed off on the requirements/MVP and any flowcharts or wireframes, it's time to start building the interview!
+Once the decisionmaker has signed off on the requirements/MVP and any flowcharts or wireframes, it's time to start building the interview! You can find a [beginner's guide](beginners_guide.md), [interview-builder resources](resources.mdx), and [extensive developer documentation](../overview.md) elsewhere on this website.
 
-You can find a [beginner's guide](beginners_guide.md), [interview-builder resources](resources.mdx), and [extensive developer documentation](../overview.md) elsewhere on this website.
+It may help to think of development in phases, building towards the [MVP](#requirements):
+
+- **Proto interview:** lets the user complete the form template, but with little or no logic. Using the [Weaver](../authoring/weaver/overview.md), you can usually build a proto interview in a couple of hours.
+- **Functional interview:** includes the interview logic for skipping unnecessary questions, but still uses placeholder (["lorem ipsum"](https://loremipsum.io/generator/)) text.
+- **Beta interview:** a complete draft interview, including text, that is ready for [internal review and feedback](#internal-feedback).
+- **Release candidate:** a complete interview, polished by internal review and feedback, that is ready for a [stakeholder review and feedback](#external-feedback) or a go/no-go decision before [launch](#launch).
 
 ### Feedback {#feedback}
 
