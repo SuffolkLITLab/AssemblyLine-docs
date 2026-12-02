@@ -201,24 +201,18 @@ Pen and paper works fine for flowcharts and wireframes, but there are plenty of 
 
 ### Development {#development}
 
-Once the decisionmaker has signed off on the requirements/MVP and any flowcharts or wireframes, it's time to start building the interview!
+Once the decisionmaker has signed off on the requirements/MVP and any flowcharts or wireframes, it's time to start building the interview! You can find a [beginner's guide](beginners_guide.md), [interview-builder resources](resources.mdx), and [extensive developer documentation](../overview.md) elsewhere on this website.
 
-The LIT Lab's interview project template can help you keep your team organized and your project on track. It is based on the [Scrum agile project management framework](https://www.atlassian.com/agile/scrum).
+It may help to think of development in phases, building towards the [MVP](#requirements):
 
-To use the project template:
-
-1. Go to the [interview project template](https://github.com/orgs/SuffolkLITLab/projects/22) and make a copy for yourself by clicking the **Use this template** button (you'll need a free [GitHub](../authoring/github.md) account)
-2. Once you have [published your interview to GitHub](../authoring/github.md#publish-your-interview-to-github), [connect the project board to your interview repository](https://github.com/orgs/SuffolkLITLab/projects/22/views/2?pane=issue&itemId=66449601)
-   1. New issues will be added to the backlog automatically
-   2. Issues will be closed automatically when the card is moved to the **Done** column
-3. As you work on your interview, follow the [GitHub workflow](../authoring/github.md#workflow) and move issues/cards from left to right
-
-You can also find a [beginner's guide](beginners_guide.md), [interview-builder resources](resources.mdx), and [extensive documentation](../overview.md) elsewhere on this website.
+- **Proto interview:** lets the user complete the form template, but with little or no logic. Using the [Weaver](../authoring/weaver/overview.md), you can usually build a proto interview in a couple of hours.
+- **Functional interview:** includes the interview logic for skipping unnecessary questions, but still uses placeholder (["lorem ipsum"](https://loremipsum.io/generator/)) text.
+- **Beta interview:** a complete draft interview, including text, that is ready for [internal review and feedback](#internal-feedback).
+- **Release candidate:** a complete interview, polished by internal review and feedback, that is ready for a [stakeholder review and feedback](#external-feedback) or a go/no-go decision before [launch](#launch).
 
 ### Feedback {#feedback}
 
-The interview is ready for feedback when it works, and you have closed all the [MVP](#mvp) issues. (You can also find a [checklist in the interview project template](https://github.com/orgs/SuffolkLITLab/projects/22/views/2?pane=issue&itemId=73754238).)
-
+The interview is ready for feedback when it works, and you have closed all the [MVP](#mvp) issues.
 
 #### Internal feedback
 
@@ -237,6 +231,8 @@ During the demo:
 * Ask them to follow different branches of the interview logic
 * Listen carefully to their feedback and ask follow-up questions to make sure you understand it
 
+After the demo, create a new issue in GitHub for each task, bug, problem, or other issue, including a summary of the feedback and the reason for the issue.
+
 #### External feedback
 
 Once you have closed all the issues that are in scope for the [MVP](#mvp) and tested the interview yourself, it should be ready to hand off to the decisionmaker and stakeholders for their testing and feedback.
@@ -248,6 +244,8 @@ Share the interview with the decisionmaker and give them a few tips for giving h
 * Change requests should be specific. For example, if the text of a question should be changed, the change request should include the new text.
 * At the top of each page of the interview is an ID. Use the ID to refer to specific interview pages, not a page number.
 
+Create a new issue in GitHub for each task, bug, problem, or other issue, including a summary of the feedback and the reason for the issue.
+
 :::info
 Two rounds of external feedback and revision are usually enough to get you to the point where you just have a punch list of final tasks to do before the interview is ready for launch.
 :::
@@ -256,7 +254,7 @@ Two rounds of external feedback and revision are usually enough to get you to th
 
 When the interview is complete, there is one last decision for the decisionmaker to make: whether the interview is ready to go live.
 
-If the answer is yes, launch the interview! (You can find a [launch checklist](https://github.com/orgs/SuffolkLITLab/projects/22/views/2?pane=issue&itemId=61508986) on our interview project template.)
+If the answer is yes, launch the interview!
 
 If the answer is no, find out if further revision would result in a yes. If not, [do a retrospective](#retrospective) and try to understand what happened.
 

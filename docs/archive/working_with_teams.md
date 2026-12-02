@@ -71,7 +71,7 @@ Check-ins:
 
 ### Create a project communication system
 
-On the Assembly Line project, we default to using Kanban-style project boards to 
+On the Assembly Line project, we default to using Kanban-style GitHub project boards to 
 track interview progress. We use these columns:
 
 * Backlog, for cards that haven't been prioritized yet (they can represent ideas that need review)
@@ -80,17 +80,9 @@ track interview progress. We use these columns:
 * Blocked, for cards that can't be acted on because of a "blocker" (which might include waiting for an SME's response)
 * Done
 
-(this set of columns is similar to a "[scrum](https://www.atlassian.com/agile/project-management/scrum-board)" board in the Agile development world)
+(This set of columns is similar to a "[scrum](https://www.atlassian.com/agile/project-management/scrum-board)" board in the Agile development world.)
 
-:::tip A sample board
-
-You can use our [GitHub project template](https://github.com/orgs/SuffolkLITLab/projects/22/views/2) as a starting
-point for your project.
-
-:::
-
-Using the GitHub project, you can track progress, assign deadlines to tasks, and have threaded conversations (once the cards are
-[converted into issues](https://docs.github.com/en/enterprise-server@3.9/issues/planning-and-tracking-with-projects/managing-items-in-your-project/converting-draft-issues-to-issues)).
+Using a GitHub project, you can track progress, assign deadlines to tasks, and have threaded conversations (once the cards are [converted into issues](https://docs.github.com/en/enterprise-server@3.9/issues/planning-and-tracking-with-projects/managing-items-in-your-project/converting-draft-issues-to-issues)).
 
 #### Alternatives to GitHub project boards for asynchronous communication
 
