@@ -18,6 +18,7 @@ runs separately.
 | Build my first assistant | [First-AskLit walkthrough](#build-and-publish-your-first-asklit) |
 | Upload or replace reference documents | [Sources and knowledge bases](studio-sources.md#add-source-documents) |
 | Write instructions or offer multiple topics | [Prompts and profiles](studio-sources.md#write-instructions) |
+| Change the title, opening, or what participants see | [Set what participants see](#4-set-what-participants-see) |
 | Test answers and compare models | [Evaluation guide](studio-evaluation.md) |
 | Enable a natural spoken conversation | [Voice guide](studio-voice.md) |
 | Let participants attach their own files | [Visitor uploads](#visitor-uploads-and-voice) |
@@ -58,23 +59,30 @@ those documents answer.
 
 1. Sign in and select the intended workspace.
 2. Choose **New AskLit**, enter `Haiku helper`, and choose **Create AskLit**.
-3. Studio opens the editor. The five tabs are **Knowledge bases**, **Instructions**,
-   **Preview**, **Evaluate**, and **Settings**.
+3. Studio opens the editor. The six tabs are **Knowledge bases**,
+   **Instructions (prompts)**, **Appearance**, **Preview**, **Evaluate**, and
+   **Settings**.
 
 ![Creating a Haiku helper in Studio.](../assets/asklit/studio/02-create.png)
 
 The screenshots are examples; labels and available models can vary by release.
-Watch the on-screen save status. **Save** updates your draft without publishing it.
+Watch the save status under the title. **Save** updates your draft without
+publishing it.
 
 ### 2. Add reference materials if needed
 
 Leave **Knowledge bases** empty for the haiku example. For source-based work:
 
 1. Choose a PDF, DOCX, text, Markdown, or HTML file, then **Upload**.
-2. Wait for **Ready**. Open **Activity** to see why a document failed.
-3. In **Instructions → Prompt settings**, enter the name of the knowledge base you uploaded to. Leave **Connected filenames** empty to use that collection's documents.
+2. Wait for **Ready**. A file that cannot be read shows **Failed — remove and
+   upload again**.
+3. Optionally, expand **Edit source title and link** to give the source a
+   friendlier name and a link to the original. Participants see these in
+   citations after you publish.
+4. In **Instructions (prompts) → Prompt settings**, enter the knowledge base
+   name and check the files this prompt should use under **Connected files**.
 
-![Uploading documents and naming a knowledge base.](../assets/asklit/studio/03-knowledge.png)
+![Uploading a document to a knowledge base.](../assets/asklit/studio/03-knowledge.png)
 
 Files can be up to 10 MB each. Uploading lets Studio search your documents during
 chat. The model can also answer from its general knowledge, so check its answers against
@@ -83,7 +91,8 @@ Follow the [source preparation and replacement procedures](studio-sources.md).
 
 ### 3. Write instructions
 
-Open **Instructions** and enter:
+Open **Instructions (prompts)** and enter this in **Instructions the AskLit AI
+should follow (prompt)**:
 
 ```text
 You write short haiku in English.
@@ -92,8 +101,12 @@ Aim for a 5-7-5 syllable pattern. Do not add a title or explanation.
 Use simple, concrete images. If no topic is given, ask for one.
 ```
 
-Under **Conversation starters**, add `Write a haiku about a rainy courthouse.`
-Choose **Save**. Participants can click a starter to send it as their first message.
+Expand **Conversation starters for users** and add `Write a haiku about a rainy
+courthouse.` under **Suggested user messages**. Choose **Save**. When a
+participant clicks a starter, Studio puts it in their message box so they can
+edit it before sending.
+
+![Writing instructions and conversation starters.](../assets/asklit/studio/04-instructions.png)
 
 For other tasks, describe:
 
@@ -103,50 +116,84 @@ For other tasks, describe:
 - The response format
 - What it should do when information is missing
 
+To begin from a template instead, choose **Start with an example**. It fills in
+the prompt's instructions, suggested user messages, and the opening message.
+Examples include a client intake simulation, a clinic reflection bot, legal memo
+feedback, and a guided FAQ for a legal form. The memo feedback example also turns
+on file uploads. Edit the result to fit your course or program.
+
+![Choosing a starter template.](../assets/asklit/studio/04b-prompt-examples.png)
+
 See
 [prompt examples and multiple topics](studio-sources.md#write-instructions).
 
-### 4. Choose a model and voice settings
+### 4. Set what participants see
 
-In **Settings**, set the **Title**, **Gallery description**, and **Opening message**.
-For this example, an opening might be `Give me a topic and I will write a haiku.`
-Choose a **Model** from the list your administrator has made available. Preview,
-evaluation, and participant conversations all count toward model usage.
+Open **Appearance**. Set the **Title** and **Gallery description**. Under
+**What users see**, set the **Opening message to the user**. For this example, use
+`Give me a topic and I will write a haiku.` Choose **Save**.
 
-To offer speech, leave **Voice for participants → Enable voice** checked and
-choose **Browser** for an initial test. All voice modes use the same automatic
-voice controls. Browser voice still uses the selected text model to write the
-answer. See [voice modes and setup](studio-voice.md) before choosing paid speech
-services or a voice-to-voice model.
+![The Appearance tab.](../assets/asklit/studio/05-appearance.png)
 
-Choose **Save**. Skip **Student instructions** for this example; use that field to explain an exercise to
-participants. Studio displays it above the chat.
+Leave **Information to share with the user** blank for this example. Use it to
+explain an exercise to participants; Studio shows it in an **Instructions**
+section above the chat. **Appearance** also has the default prompt, the option to
+let participants choose between prompts, citation display, the footer, and
+[instructor notes](#instructor-notes).
 
-### 5. Preview and evaluate
+### 5. Preview, choose models, and evaluate
 
-1. Open **Preview** and ask for a haiku about a rainy courthouse.
-2. Check its format, topic, and tone. Try another topic and an unrelated request.
-3. Edit the instructions, save, and use **New conversation** to test without earlier messages. Earlier messages in a conversation can influence later answers.
+1. Open **Preview**. It shows the opening message and starters as participants
+   will see them. Click the starter, send it, and check the haiku's format,
+   topic, and tone. Try another topic and an unrelated request.
+
+   ![Previewing a conversation.](../assets/asklit/studio/06-preview.png)
+
+2. Under **Models** at the bottom of Preview, pick a **Text model** from the
+   list your administrator has made available. **Voice** chooses Off, Browser,
+   STT–LLM–TTS, or a voice-to-voice model; choose **Browser** for a first test,
+   then try **Start voice**. Changes here update the AskLit's saved settings, the
+   same as **Settings → Models**. See [voice modes and setup](studio-voice.md)
+   before choosing paid speech or a voice-to-voice model.
+
+   ![Choosing a text model and voice mode in Preview.](../assets/asklit/studio/06b-preview-models.png)
+
+3. Edit the instructions, save, and use **New conversation** to test without
+   earlier messages. Earlier messages in a conversation can influence later
+   answers.
 4. Open **Evaluate** and add representative questions. For the haiku example,
    use an expected rule such as `llm-rubric:Responds with exactly three lines of
    poetry about the requested topic, without a title or explanation.`
-5. Select one prompt, knowledge-base choice, and model, then **Run evaluation**.
-   Read individual answers alongside the pass rate.
+5. Keep **Single run**, select one prompt, knowledge-base choice, and model, then
+   **Run evaluation**. Read individual answers alongside the pass rate.
 
+![Adding a test question in Evaluate.](../assets/asklit/studio/07-evaluate.png)
+
+Preview, evaluation, and participant conversations all count toward model usage.
 Rubric grading uses another model call and can make mistakes, so review answers
 yourself, especially syllable counts. The [evaluation guide](studio-evaluation.md)
 covers text checks, CSV imports, generated questions, comparisons, and results.
 
 ### 6. Set access and publish
 
-1. Open **Settings → Sharing**. Choose an access mode and a URL name, then
+1. Open **Settings**. **Models** at the top repeats the text model and voice
+   choices from Preview, with more voice options.
+
+   ![Models and voice in Settings.](../assets/asklit/studio/08-settings-models.png)
+
+2. Scroll to **Sharing**. Choose an access mode and a URL name, then
    **Save access & link**. Use **Unlisted** for a first test you want to keep out
    of the gallery; anyone with the link can still open it.
-2. Select **Publish** at the top of the editor and confirm.
-3. Select **Open AskLit** beside Publish or in Sharing. Test in a private browser
+
+   ![Sharing settings.](../assets/asklit/studio/09-sharing.png)
+
+3. Select **Publish** at the top of the editor and confirm.
+4. Select **Open AskLit** beside Publish or in Sharing. Test in a private browser
    window so you see what a visitor sees instead of your signed-in author view.
-4. Start a fresh conversation, check the opening, try a question, and test voice
+5. Start a fresh conversation, check the opening, try a question, and test voice
    if enabled. Use **Copy link** when ready to share.
+
+![The published Haiku helper as a participant sees it.](../assets/asklit/studio/10-published.png)
 
 Read the [publishing checklist](studio-publishing.md#publish-and-check-the-participant-experience)
 before using an assistant with a class or the public.
@@ -155,13 +202,13 @@ before using an assistant with a class or the public.
 
 | Field | Purpose | Who sees or uses it |
 | --- | --- | --- |
-| Instructions | Direct the assistant's behavior | Sent to the model; keep secrets out |
+| Instructions (prompt) | Direct the assistant's behavior | Sent to the model; keep secrets out |
 | Knowledge base | Supply reference passages | Searched for the model; participants may see excerpts |
-| Conversation starters | Suggest first questions | Participants can choose them |
-| Opening message | Welcome participants and invite the first turn | Appears in chat; read aloud when starting voice where supported |
-| Student instructions | Explain the exercise and participant's role | Appears above participant chat |
-| Instructor notes | Keep teaching notes or an answer key | Authorized authors, or instructors with a separate sharing password |
-| Instructions for uploaded files | Explain how to use participant attachments | Guides how the assistant handles participant attachments |
+| Conversation starters for users | Suggest first messages | Participants click one to fill their message box |
+| Opening message to the user (Appearance) | Welcome participants and invite the first turn | Appears in chat; read aloud when starting voice where supported |
+| Information to share with the user (Appearance) | Explain the exercise and participant's role | Appears in an Instructions section above participant chat |
+| Instructor notes (Appearance) | Keep teaching notes or an answer key | Authorized authors, or instructors with a separate sharing password |
+| Prompt that the AI should apply to uploaded files | Explain how to use participant attachments | Guides how the assistant handles participant attachments |
 | Expected answers and rubrics | Grade test responses | Grades evaluation runs only; ignored in participant chat |
 
 ## Drafts, publication, and updates
@@ -202,25 +249,27 @@ updates in Studio when your chat appears on another website.
 
 ## Run a simulation
 
-Put the participant's role, preparation, and task in **Student instructions**.
-Use **Instructions** to describe how the simulated person should act and when
-they should share particular facts.
+Put the participant's role, preparation, and task in **Appearance →
+Information to share with the user**. Use **Instructions (prompts)** to describe
+how the simulated person should act and when they should share particular facts.
 Put the fictional facts the model needs in a knowledge base. Keep the **Opening
-message** short and in character, and define the full role in **Instructions**.
+message to the user** short and in character, and define the full role in the
+prompt. **Start with an example → Client intake simulation** gives you a
+starting point.
 
 For example, you can instruct a simulated client to answer only the question
 asked and disclose a fictional fact only after a relevant follow-up. Test both
 direct questions and attempts to push the client out of character. Keep answer
 keys that the model must never see in **Instructor notes**.
 
-Uncheck **Show citations and reference excerpts to participants** if excerpts
+In **Appearance**, uncheck **Show citations and reference excerpts to participants** if excerpts
 would spoil the exercise. Unchecking it hides excerpts from participants, though
 the model can still paraphrase material from its retrieved passages. Authors and
 evaluation reviewers still see sources.
 
 ### Instructor notes
 
-1. Open **Settings → Instructor notes** and enter your teaching notes or answer key.
+1. Open **Appearance → Instructor notes** and enter your teaching notes or answer key under **Private notes**.
 2. For author-only access, leave instructor sharing off.
 3. To share with other instructors without Studio access, enable **Let instructors
    view these notes with a separate password** and set a password of at least
@@ -236,8 +285,9 @@ exports. See also [teaching clinical skills](teaching-clinical-skills.md).
 
 ## Visitor uploads and voice
 
-To let participants ask about their own documents, enable **Settings → File
-uploads → Allow files in chat**. Add **Instructions for uploaded files**, such as
+To let participants ask about their own documents, open **Instructions
+(prompts)** and, under **File uploads**, check **Allow files in chat**. Fill in
+**Prompt that the AI should apply to uploaded files**, such as
 `Summarize the uploaded notice and identify dates stated in it. Do not invent a
 deadline when none is stated.` Save and publish, then test with a sample file.
 
@@ -253,7 +303,8 @@ Supported formats include PDF, DOCX, PPTX, XLSX, ODT, text, Markdown, CSV, and H
 unreadable or unsupported files. Keep example files nonconfidential and check the
 service's privacy information before collecting data.
 
-During voice chat, the voice panel replaces the text box and paperclip. Use
+**Start voice** sits inside the message box, next to the send arrow. During
+voice chat, the voice panel replaces the text box and paperclip. Use
 **Switch to typing** to attach a file or send typed messages. Voice sends spoken
 turns automatically and keeps a visible conversation transcript; participants cannot
 edit a spoken turn before it sends. See

@@ -7,8 +7,10 @@ description: Resolve common account, source, evaluation, voice, publication, and
 
 # Troubleshoot an AskLit
 
-Start with the error message in Studio. For background jobs, expand **Activity**
-and note the task type and status. Find the matching problem below.
+Start with the error message in Studio. Background work reports its status where
+you started it: document status in **Knowledge bases**, evaluation progress under
+**Run evaluation**, and Streamlit exports under **Settings → Export**. Find the
+matching problem below.
 
 [Return to the builder guide](studio.md).
 
@@ -26,13 +28,13 @@ and note the task type and status. Find the matching problem below.
 
 | Problem | What to try |
 | --- | --- |
-| A document stays at Preparing | Inspect Activity. On a self-hosted installation, confirm the worker is running. Ask the operator about storage or embedding failures. |
-| A document shows Failed | Read the task error. Check that the file contains extractable text, repair it, remove the failed row, and upload again. |
+| A document stays at Preparing | Wait a few minutes and reload. On a self-hosted installation, confirm the worker is running. Ask the operator about storage or embedding failures. |
+| A document shows Failed | Check that the file contains extractable text, repair it, remove the failed row, and upload again. |
 | Studio says the document already exists | Identical content is a duplicate; an active filename must also be unique within its collection. Remove the old file before replacing it, or use a different filename to compare versions. |
-| The answer seems to ignore my packet | Check the selected prompt, knowledge-base name, and connected filenames. Make sure the files show Ready. Ask a question with a clear answer in the packet, then inspect retrieved passages. |
+| The answer seems to ignore my packet | Check the selected prompt, knowledge-base name, and **Connected files** checkboxes. Make sure the files show Ready. Ask a question with a clear answer in the packet, then inspect retrieved passages. |
 | Sources contain irrelevant material | Narrow the collection or connected files. Test a lower passage limit and clearer document headings. |
 | A source-based answer is still wrong | Compare each claim with the original source. Improve the prompt's missing-information rules and add the case to evaluation. |
-| Sources are missing from participant chat | Check **Show citations and reference excerpts to participants**, then confirm that a new conversation uses the intended publication. |
+| Sources are missing from participant chat | Check **Appearance → Show citations and reference excerpts to participants**, then confirm that a new conversation uses the intended publication. |
 | An uploaded participant file is rejected | Check its format, size, PDF page count, and the conversation's file/text limits. A scan may need text recognition (OCR). The upload error may also tell you the server lacks conversion support for that format. |
 
 Knowledge-base uploads and participant attachments have different limits. See
@@ -47,20 +49,20 @@ Knowledge-base uploads and participant attachments have different limits. See
 | Generated questions fail | Confirm that the selected prompt has Ready, connected source documents. Check provider access and usage limits. |
 | A result is Ungraded | Add an expected-answer check or rubric if you need automated grading. Check for unsupported assertion syntax. |
 | A correct answer fails a text check | Review capitalization and exact wording. Use a suitable contains check or a clear rubric, then inspect the grade manually. |
-| A job stays Waiting | The worker may be stopped or busy. On local installations, run `./run_all.sh`; on hosted installations, ask the operator to inspect the queue. |
+| An evaluation or export never starts | The worker may be stopped or busy. On local installations, run `./run_all.sh`; on hosted installations, ask the operator to inspect the queue. |
 | A run reports a model or billing error | Keep the error text and ask the administrator to check model availability, credentials, pricing, and budget. |
 
 ## Voice
 
 | Problem | What to try |
 | --- | --- |
-| Start voice is missing | Check **Enable voice**, save and publish, then start a fresh participant conversation. Organization policy can also affect availability. |
+| Start voice is missing | Check **Settings → Models → Voice → Enable voice for participants**, save and publish, then start a fresh participant conversation. Organization policy can also affect availability. |
 | Microphone access is denied | Allow access in browser/site settings and check the operating system's microphone permissions. Use HTTPS or localhost. |
 | Browser recognition is unsupported | Try a compatible browser or use text. Browser support can differ across devices. |
 | Speech is misheard | Check the selected language where available, reduce background noise, and correct the conversation by speaking again or switching to typing. |
 | I see Thinking but hear nothing yet | Wait for the model response. If the text arrives without sound, check volume, output device, and browser playback restrictions. Read any error, then end and restart voice if needed. |
-| Voice stops after a pause or tab change | Read the timeout or session message. Return to the tab and choose Start voice again, or start a new conversation if you reach the turn limit. |
-| A voice model is disabled or unavailable | Ask an administrator to check the billing message, organization settings, provider, and saved keys. |
+| Voice stops after a pause or tab change | Hover over the **Mic off** indicator to read the reason. Return to the tab and choose **Resume voice**, or start a new conversation if you reach the turn limit. |
+| A voice model is disabled or unavailable | Read the message under the voice settings. Hosted voice-to-voice models need the organization's **Allow paid voice** setting; organization or personal provider keys work without it. Ask an administrator to check organization settings, providers, and saved keys. |
 | Voice switched to the browser | The paid provider may have failed or reached an allowance. Check the message and provider status. |
 | The opening sounds outdated | Save the intended opening, publish, clear its voice cache if needed, and test a fresh session. |
 | I want to type or attach a file | Choose **Switch to typing**. It ends voice and restores the composer and paperclip when uploads are enabled. |

@@ -74,7 +74,7 @@ assistant does not appear.
 1. Check that the source documents you want to use show **Ready**.
 2. Preview the selected prompt, model, opening, sources, and response behavior.
 3. Run your evaluation questions and inspect failures.
-4. Check student instructions, citation visibility, uploads, voice, and any
+4. Check the participant information and opening message in **Appearance**, citation visibility, uploads, voice, and any
    instructor-note sharing settings.
 5. Save the intended access mode and URL.
 6. Choose **Publish** at the top of the editor and confirm. Studio saves the
@@ -145,7 +145,7 @@ It also does not fully preserve:
 3. Open **Settings → Export → Import workspace** and select the YAML file.
 4. Review the import notice and reupload the named source files.
 5. Check model selection, source connections, opening, description, voice,
-   uploads, student instructions, and access settings. Set instructor notes
+   uploads, participant information, and access settings. Set instructor notes
    separately if needed.
 6. Preview, evaluate, and publish the new AskLit under its own link.
 
@@ -157,7 +157,7 @@ independent, so later edits to the original do not sync.
 ### Export a standalone app
 
 Choose **Export Streamlit app**, wait for the background task to complete, and
-select **Download ZIP** in Export or Activity. The downloaded bundle runs as a
+select **Download ZIP** in Export. The downloaded bundle runs as a
 separate app with its own deployment and credentials. It does not stay in sync
 with Studio, so test it on its own and check the [legacy Streamlit guide](streamlit.md)
 for feature differences.

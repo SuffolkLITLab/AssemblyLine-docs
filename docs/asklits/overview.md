@@ -82,7 +82,7 @@ general background knowledge. Check the sources even when an answer sounds convi
 ### 3. A chat
 
 Chat works well for early testing. It helps you spot vague prompts, missing
-sources, or the wrong tone. The [Studio guide](studio.md#5-preview-and-evaluate)
+sources, or the wrong tone. The [Studio guide](studio.md#5-preview-choose-models-and-evaluate)
 explains how to turn those observations into repeatable tests.
 
 ## A small example: the Haiku AskLIT
@@ -93,7 +93,7 @@ Build an AskLIT called **Haiku helper** that turns a user’s topic into a three
 
 ### Try three prompt versions
 
-In Studio, create an AskLit called `Haiku helper` and open **Instructions**. Then try each version:
+In Studio, create an AskLit called `Haiku helper` and open **Instructions (prompts)**. Then try each version:
 
 **Version A: minimal**
 
