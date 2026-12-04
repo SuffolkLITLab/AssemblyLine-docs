@@ -15,10 +15,17 @@ models, or retrieval settings.
 
 ## Preview a conversation
 
-Select the prompt you want to test in **Instructions**, save, and open **Preview**. Ask a
-question, follow up, and inspect the answer and sources. Use **New conversation**
+Select the prompt you want to test under **Instructions (prompts) → Prompt
+name**, save, and open **Preview**. Preview shows the participant instructions,
+opening message, and conversation starters as participants will see them. Ask a
+question, follow up, and expand the citations under each answer to inspect the
+sources. Use **New conversation**
 to test without earlier messages influencing the answer. Changing profiles
 also resets the preview conversation.
+
+Use **Models** at the bottom of Preview to try a different **Text model** or
+**Voice** mode. These menus change the AskLit's saved settings, the same as
+**Settings → Models**, so save only the choice you want participants to use.
 
 Test how participants will use the assistant. Try:
 
@@ -108,11 +115,12 @@ information the sources do not provide.
 
 ## Run one configuration
 
-1. Under **Run settings**, choose **Single run**.
+1. Under **Run settings → Evaluation**, choose **Single run**.
 2. Select one prompt, one knowledge-base choice, and one model.
 3. Set the evaluation passage limit and judge model as needed.
 4. Read the call count, then select **Run evaluation**. Studio saves the draft and queues the job.
-5. Watch **Activity** for Waiting, In progress, Complete, or Failed.
+5. Watch the status line under **Run evaluation**. It shows progress such as
+   `Evaluating… 3 / 10`, or the error if the run fails.
 
 Each knowledge-base option comes from a prompt profile's source collection and
 file filter, letting you test one prompt against another profile's sources.
@@ -129,8 +137,8 @@ the planned total and the installation's per-run limit; reduce the selection if
 
 Change one factor at a time so you can see what caused the difference: compare
 prompts with the same questions and sources first, then compare models with your
-preferred prompt. Selecting a model in **Evaluate** leaves **Settings → Model**
-unchanged for participant chat.
+preferred prompt. Selecting a model in **Evaluate** leaves **Settings → Models →
+Text model** unchanged for participant chat.
 
 ## Review and keep results
 
@@ -140,7 +148,9 @@ unchanged for participant chat.
 3. Separate wrong answers from provider or setup errors, and fix missing access
    or configuration before judging answer quality.
 4. Download the results CSV if you need a record outside Studio.
-5. Use **Activity → View results** to revisit a completed evaluation job.
+5. When you return to **Evaluate**, Studio shows the latest completed
+   evaluation's results. Download the CSV before running another evaluation if
+   you want to keep earlier results.
 
 Fix unclear expected answers as well as weak prompts. High scores reflect only
 the questions in your test set, so manually test a few fresh questions and the

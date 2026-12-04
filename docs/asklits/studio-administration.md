@@ -85,12 +85,15 @@ Operators can change this policy as described in
 
 ## Manage voice access and credentials
 
-You do not need to enable paid speech to use browser voice. For **STT–LLM–TTS**, use the workspace's
-**Voice** settings to allow paid transcription and read-aloud services and set
-the daily speech-request allowance. The operator must also configure supported
+You do not need to enable paid voice to use browser voice. For **STT–LLM–TTS**
+and hosted voice-to-voice models, check **Allow paid voice (STT–LLM–TTS and
+hosted voice-to-voice)** in the workspace's **Voice** settings and set
+**Paid speech requests per day**. Service operators can change the same settings
+from **Admin → Organizations → Members, invitations & usage** under **Paid voice services**. The operator must also configure supported
 providers. An exchange usually uses two speech requests plus a text-model call.
 
-Voice-to-voice models have separate availability and funding controls. Review
+Voice-to-voice models also have their own availability and funding controls.
+Organization or personal provider keys work even when paid voice is off. Review
 those controls and **Organization voice provider keys** before asking builders
 to select a model. Builders can also configure **My voice provider keys** for
 creator-funded voice, where permitted. Follow the
