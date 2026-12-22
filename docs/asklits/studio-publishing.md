@@ -26,6 +26,9 @@ Use **Unlisted** to share a link on your own website or course page without
 listing it in the gallery. Because anyone with the link can forward it, choose
 **Shared password** or **Organization sign-in** when you need to restrict access.
 
+To [embed chat in a Docassemble interview](docassemble.md), choose **Public**
+or **Unlisted**. The chat panel has no password field or sign-in option.
+
 ### Shared passwords
 
 1. Select **Shared password** and save access settings.

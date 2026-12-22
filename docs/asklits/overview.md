@@ -22,6 +22,7 @@ model and voice choices, testing, and sharing. Start with its [task index](studi
 - [Evaluation](studio-evaluation.md)
 - [Voice](studio-voice.md)
 - [Publishing](studio-publishing.md)
+- [Embed chat in a Docassemble interview](docassemble.md)
 - [Troubleshooting](studio-troubleshooting.md)
 
 For a separate Court Forms Online frontend, see the [CFO integration guide](court-forms-online.md). The
