@@ -24,6 +24,7 @@ runs separately.
 | Let participants attach their own files | [Visitor uploads](#visitor-uploads-and-voice) |
 | Build a client simulation or teaching exercise | [Simulation settings](#run-a-simulation) |
 | Share a link, restrict access, or list an assistant | [Publishing and access](studio-publishing.md) |
+| Add chat to a Docassemble interview | [Embed an AskLit](docassemble.md) |
 | Update or roll back a published assistant | [Versions and rollback](studio-publishing.md#update-or-roll-back-a-publication) |
 | Copy an assistant or move work to another workspace | [Export and reuse](studio-publishing.md#export-copy-and-reuse-an-asklit) |
 | Collaborate or hand off ownership | [Collaboration](studio-publishing.md#collaborate-and-transfer-ownership) |
@@ -243,8 +244,8 @@ prefix. You can change the display title without changing the URL. Use
 [the access comparison](studio-publishing.md#choose-who-can-use-the-asklit) to
 pick the right mode and test it before sharing.
 
-For another website, use **Sharing → Integration → Copy bot ID** and follow
-[Connect Court Forms Online](court-forms-online.md). Continue editing and publishing
+Use **Sharing → Integration → Copy bot ID** to [embed chat in a Docassemble
+interview](docassemble.md) or [connect Court Forms Online](court-forms-online.md). Continue editing and publishing
 updates in Studio when your chat appears on another website.
 
 ## Run a simulation

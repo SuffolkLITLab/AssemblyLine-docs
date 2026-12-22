@@ -167,6 +167,7 @@ module.exports = {
                 'asklits/studio-publishing',
                 'asklits/studio-troubleshooting',
                 'asklits/studio-administration',
+                'asklits/docassemble',
                 'asklits/court-forms-online',
                 'asklits/studio-deployment',
                 'asklits/streamlit',

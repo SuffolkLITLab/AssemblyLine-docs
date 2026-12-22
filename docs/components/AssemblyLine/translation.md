@@ -67,6 +67,10 @@ of a question, the translation will no longer be valid. Even changes to
 punctuation and white space will cause docassemble to ignore the translation and
 show the page in its original language.
 
+If you [embed AskLit chat](../../asklits/docassemble.md#translate-the-chat-phrases),
+its buttons and notices use interview translations. The embedding guide
+includes a sample Spanish XLIFF file.
+
 ## Making a translation file
 
 Use the ALDashboard's "Prepare Translation Files" menu item to make a new translation file,

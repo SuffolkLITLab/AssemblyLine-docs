@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" target-language="es" original="docassemble.AskLIT:strings.yml" datatype="plaintext">
+    <body>
+      <trans-unit id="asklit_chat_footer">
+        <source>AskLITs use AI and can make mistakes. This is not legal advice.</source>
+        <target>Los asistentes AskLIT usan inteligencia artificial (IA) y pueden equivocarse. Esto no es asesoramiento legal.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_launch">
+        <source>AskLIT · Need help?</source>
+        <target>AskLIT · ¿Necesita ayuda?</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_clear">
+        <source>Clear chat</source>
+        <target>Borrar chat</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_minimize">
+        <source>Minimize</source>
+        <target>Minimizar</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_notice">
+        <source>Shared with AskLIT and its AI provider when you send.</source>
+        <target>Al enviar su mensaje, compartirá estos datos con AskLIT y su proveedor de IA.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_privacy">
+        <source>Sharing details, terms &amp; privacy</source>
+        <target>Datos compartidos, términos y privacidad</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_terms">
+        <source>Terms of service</source>
+        <target>Términos del servicio</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_policy">
+        <source>Privacy policy</source>
+        <target>Política de privacidad</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_retry">
+        <source>Reload screen details</source>
+        <target>Volver a cargar los datos de la pantalla</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_send">
+        <source>Send</source>
+        <target>Enviar</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_share">
+        <source>Include the current question and selected past answers with each message</source>
+        <target>Incluir en cada mensaje la pregunta actual y las respuestas anteriores seleccionadas</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_provider">
+        <source>AskLIT sends your message and any shared details to its AI provider to answer your question.</source>
+        <target>Para responder a su pregunta, AskLIT envía su mensaje y los datos que comparta a su proveedor de IA.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_replies">
+        <source>Replies may repeat shared details.</source>
+        <target>Las respuestas pueden repetir los datos que comparta.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_mistakes">
+        <source>AI can make mistakes.</source>
+        <target>La IA puede equivocarse.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_stop_sharing">
+        <source>You can turn sharing off at any time. Changing screens doesn’t send these details to AskLIT.</source>
+        <target>Puede dejar de compartir datos en cualquier momento. Cambiar de pantalla no envía estos datos a AskLIT.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_chat">
+        <source>AskLIT chat</source>
+        <target>Chat de AskLIT</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_minimize_chat">
+        <source>Minimize chat</source>
+        <target>Minimizar el chat</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_policies">
+        <source>AskLIT policies</source>
+        <target>Políticas de AskLIT</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_messages">
+        <source>Chat messages</source>
+        <target>Mensajes del chat</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_message">
+        <source>Message</source>
+        <target>Mensaje</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_placeholder">
+        <source>Ask a question…</source>
+        <target>Haga una pregunta…</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_no_training">
+        <source>AskLIT doesn’t use them to train AI or save shared details separately.</source>
+        <target>AskLIT no usa esta información para entrenar a la IA ni guarda por separado los datos compartidos.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_retention_day">
+        <source>Messages and replies are saved for up to 1 day after the chat starts.</source>
+        <target>Los mensajes y las respuestas se guardan hasta 1 día después del inicio del chat.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_retention_days">
+        <source>Messages and replies are saved for up to {days} days after the chat starts.</source>
+        <target>Los mensajes y las respuestas se guardan hasta {days} días después del inicio del chat.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_review">
+        <source>Only authorized LIT Lab staff may review chats for safety, security or support.</source>
+        <target>Solo el personal autorizado de LIT Lab puede revisar los chats por motivos de protección, seguridad o asistencia técnica.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_other_host">
+        <source>See this service’s privacy policy for how it uses, stores and reviews chats.</source>
+        <target>Consulte la política de privacidad de este servicio para saber cómo usa, guarda y revisa los chats.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_you">
+        <source>You:</source>
+        <target>Usted:</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_assistant">
+        <source>AskLIT:</source>
+        <target>AskLIT:</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_not_sent">
+        <source>(not sent)</source>
+        <target>(no enviado)</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_preference_error">
+        <source>Could not save your sharing preference. Check it after reopening.</source>
+        <target>No se pudo guardar su preferencia para compartir datos. Revísela cuando vuelva a abrir el chat.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_opening">
+        <source>Opening AskLIT…</source>
+        <target>Abriendo AskLIT…</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_open_failed">
+        <source>Could not open AskLIT · Retry</source>
+        <target>No se pudo abrir AskLIT · Volver a intentar</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_sharing">
+        <source>Details sent with your message</source>
+        <target>Datos que se envían con su mensaje</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_preview">
+        <source>Preview optional details</source>
+        <target>Vista previa de los datos que puede compartir</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_conflict">
+        <source>Chat changed in another tab. Reload the page to continue.</source>
+        <target>El chat cambió en otra pestaña. Vuelva a cargar la página para continuar.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_expired">
+        <source>The previous conversation expired. Start a new chat.</source>
+        <target>La conversación anterior caducó. Inicie un chat nuevo.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_expired_preference">
+        <source>Chat expired. Could not save your sharing preference.</source>
+        <target>El chat caducó. No se pudo guardar su preferencia para compartir datos.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_loading">
+        <source>Loading conversation…</source>
+        <target>Cargando la conversación…</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_unsupported">
+        <source>History unavailable. Check that this server supports embedded chat.</source>
+        <target>El historial no está disponible. Compruebe si este servidor admite el chat integrado.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_resume_failed">
+        <source>Could not resume. Reopen to retry.</source>
+        <target>No se pudo reanudar el chat. Vuelva a abrirlo para intentarlo de nuevo.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_confirm_clear">
+        <source>Delete the AskLIT conversation and reset sharing?</source>
+        <target>¿Quiere borrar la conversación de AskLIT y restablecer la opción de compartir datos?</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_cleared">
+        <source>Conversation cleared.</source>
+        <target>Se borró la conversación.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_reset_failed">
+        <source>Chat cleared on AskLIT, but your saved sharing choice couldn’t be reset. Try Clear chat again before leaving.</source>
+        <target>Se borró el chat en AskLIT, pero no se pudo restablecer su preferencia para compartir datos. Vuelva a seleccionar Borrar chat antes de salir.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_clear_failed">
+        <source>Could not clear the conversation. Try again.</source>
+        <target>No se pudo borrar la conversación. Vuelva a intentarlo.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_thinking">
+        <source>Thinking…</source>
+        <target>Pensando…</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_limit">
+        <source>This chat has reached its question limit. Clear chat to start over.</source>
+        <target>Se alcanzó el límite de preguntas de este chat. Borre el chat para empezar de nuevo.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_waiting">
+        <source>Still waiting for an answer. Try again shortly.</source>
+        <target>Seguimos esperando una respuesta. Vuelva a intentarlo en unos momentos.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_rejected">
+        <source>This server rejected the message. Check the shared details or try without sharing.</source>
+        <target>El servidor rechazó el mensaje. Revise los datos compartidos o intente enviar el mensaje sin compartirlos.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_failed">
+        <source>Could not get an answer. Please try again.</source>
+        <target>No se pudo obtener una respuesta. Vuelva a intentarlo.</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_updating">
+        <source>Updating screen details…</source>
+        <target>Actualizando los datos de la pantalla…</target>
+      </trans-unit>
+      <trans-unit id="asklit_ui_screen_failed">
+        <source>Could not load this screen. Reload the details to continue.</source>
+        <target>No se pudo cargar esta pantalla. Vuelva a cargar los datos para continuar.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
