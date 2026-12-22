@@ -50,11 +50,10 @@ when enabled.
 
 :::note Check the installed version
 
-The examples below describe features through **0.1.9**, which is in
-development. Version 0.1.5 on GitHub starts with sharing unchecked,
-omits conditional labels and lacks the `include_help` setting. Check
-Package Management before relying on a newer setting, especially to
-exclude sensitive details.
+These examples use **docassemble.AskLIT 0.1.9**, available from the
+package’s `main` branch. Earlier versions handle sharing differently.
+Check the installed version in Package Management and test the sharing
+preview before using the interview with participants.
 :::
 
 ## Add chat to an existing interview
