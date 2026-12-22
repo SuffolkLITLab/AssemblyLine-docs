@@ -135,7 +135,9 @@ data:
 Starting with version 0.1.6, new chats start with sharing checked and a
 visible reminder. Earlier versions start unchecked. To start unchecked on
 either version, add `consent: opt-in` under `data` alongside `bot_id`.
-Upgrading the package preserves saved sharing choices.
+When upgrading to 0.1.9, a participant who turned sharing off stays opted
+out. A participant returning to an older chat under explicit opt-in may
+need to confirm sharing again.
 
 Once the participant opens chat, Docassemble
 loads the selected answers into the interview page and updates the preview
@@ -241,7 +243,8 @@ such as **Send**, use these interview templates.
 1. [Download the Spanish chat phrases](/assets/asklit/asklit-es.xlf)
    and save the file as `asklit-es.xlf` in your package's `data/sources`
    folder or the Playground's **Sources**. This sample covers the 51
-   English phrases in version 0.1.7. Have a fluent reviewer check the
+   English phrases in version 0.1.9. For older versions, compare the source
+   text with your installed templates. Have a fluent reviewer check the
    translations and privacy wording before using them with participants.
 2. Put `translations` at the top of the interview, **before any questions
    or includes**. If you already have a `translations` list, add the
@@ -300,7 +303,10 @@ which chat the participant can access.
 
 Turning sharing off stops future messages from including screen details.
 Earlier messages and replies can still contain them. **Clear chat** deletes
-the AskLit conversation and resets sharing to its configured default.
+the AskLit conversation. In 0.1.9, sharing stays off after clearing or
+expiry if the participant turned it off. Docassemble stores a separate
+opt-out flag in Redis until the participant turns sharing back on.
+With `consent: opt-in`, clearing always turns sharing off.
 Closing or restarting the interview doesn't delete the chat.
 
 ## Troubleshooting

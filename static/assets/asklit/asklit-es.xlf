@@ -19,8 +19,8 @@
         <target>Minimizar</target>
       </trans-unit>
       <trans-unit id="asklit_ui_notice">
-        <source>Shared with AskLIT and its AI provider when you send.</source>
-        <target>Al enviar su mensaje, compartirá estos datos con AskLIT y su proveedor de IA.</target>
+        <source>AskLIT and its AI provider see these details when you send. Question labels may reveal choices you haven’t submitted.</source>
+        <target>AskLIT y su proveedor de IA ven estos datos al enviar el mensaje. El texto de las preguntas puede revelar opciones que aún no ha enviado.</target>
       </trans-unit>
       <trans-unit id="asklit_ui_privacy">
         <source>Sharing details, terms &amp; privacy</source>
@@ -163,16 +163,16 @@
         <target>No se pudo reanudar el chat. Vuelva a abrirlo para intentarlo de nuevo.</target>
       </trans-unit>
       <trans-unit id="asklit_ui_confirm_clear">
-        <source>Delete the AskLIT conversation and reset sharing?</source>
-        <target>¿Quiere borrar la conversación de AskLIT y restablecer la opción de compartir datos?</target>
+        <source>Delete the AskLIT conversation? Sharing will stay off if you turned it off.</source>
+        <target>¿Quiere borrar la conversación de AskLIT? Si desactivó el envío de datos, seguirá desactivado.</target>
       </trans-unit>
       <trans-unit id="asklit_ui_cleared">
         <source>Conversation cleared.</source>
         <target>Se borró la conversación.</target>
       </trans-unit>
       <trans-unit id="asklit_ui_reset_failed">
-        <source>Chat cleared on AskLIT, but your saved sharing choice couldn’t be reset. Try Clear chat again before leaving.</source>
-        <target>Se borró el chat en AskLIT, pero no se pudo restablecer su preferencia para compartir datos. Vuelva a seleccionar Borrar chat antes de salir.</target>
+        <source>Chat cleared on AskLIT, but your saved chat connection couldn’t be removed. Try Clear chat again before leaving.</source>
+        <target>Se borró el chat en AskLIT, pero no se pudo eliminar la conexión guardada. Vuelva a seleccionar Borrar chat antes de salir.</target>
       </trans-unit>
       <trans-unit id="asklit_ui_clear_failed">
         <source>Could not clear the conversation. Try again.</source>
