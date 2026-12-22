@@ -27,7 +27,7 @@ listing it in the gallery. Because anyone with the link can forward it, choose
 **Shared password** or **Organization sign-in** when you need to restrict access.
 
 To [embed chat in a Docassemble interview](docassemble.md), choose **Public**
-or **Unlisted**. The embedded chat cannot unlock a password or sign someone in.
+or **Unlisted**. The chat panel has no password field or sign-in option.
 
 ### Shared passwords
 

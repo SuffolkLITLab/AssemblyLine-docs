@@ -244,9 +244,10 @@ prefix. You can change the display title without changing the URL. Use
 [the access comparison](studio-publishing.md#choose-who-can-use-the-asklit) to
 pick the right mode and test it before sharing.
 
-Use **Sharing → Integration → Copy bot ID** to [embed chat in a Docassemble
-interview](docassemble.md) or [connect Court Forms Online](court-forms-online.md). Continue editing and publishing
-updates in Studio when your chat appears on another website.
+To [add chat to a Docassemble interview](docassemble.md) or
+[connect Court Forms Online](court-forms-online.md), choose **Settings →
+Sharing → Integration → Copy bot ID**. You can still edit and publish the
+AskLit in Studio.
 
 ## Run a simulation
 
